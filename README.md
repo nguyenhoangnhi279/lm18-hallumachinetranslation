@@ -59,14 +59,16 @@ Thư mục dữ liệu trên Drive (mọi người dùng chung đường dẫn n
 Link thư mục Drive của nhóm: _dán link vào đây_
  
 ## 3. Tải HalOmi
+Dữ liệu HalOmi tải dưới dạng file zip (thư mục `demo/halomi` trên GitHub chỉ chứa code và README, không có dữ liệu):
  
 ```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/facebookresearch/stopes.git
-cd stopes && git sparse-checkout set demo/halomi
+wget https://dl.fbaipublicfiles.com/nllb/halomi_release_v2.zip
+unzip halomi_release_v2.zip      # giải nén ra thư mục data/
 ```
  
-Chép thư mục `halomi` vào `/MyDrive/lm18/data/halomi`. Dùng đúng cách chia của bài 1: dev là DE↔EN (301 cặp), test là 16 hướng (2.558 cặp); chỉ lấy bản dịch tự nhiên; gộp các mức bịa ít/vừa/nhiều thành nhãn "Hallucination".
+Chép thư mục `data` vào `/MyDrive/lm18/data/halomi/`. File chính là `halomi_full.tsv` (cột chính: `src_lang`, `tgt_lang`, `src_text`, `mt_text`, `class_hall`, `perturbation`, `direction`, cùng các cột điểm có sẵn như `score_labse`, `score_sonar_cosine`, `score_blaser2_qe`). Giấy phép CC-BY-NC 4.0, cần ghi nguồn (Dale et al., 2023).
  
+HalOmi **không** có sẵn chia dev/test (README ghi vậy). Nhóm tự chia theo bài 1: dev là hướng DE↔EN (301 cặp), test là 16 hướng còn lại (2.558 cặp); chỉ lấy `perturbation == natural`; gộp các mức bịa ít/vừa/nhiều thành nhãn "Hallucination". **ID** lấy theo số thứ tự dòng của `halomi_full.tsv` (`halomi_<số dòng, 5 chữ số>`), khớp với `row_id` trong các file token của HalOmi
 ## 4. Cách chạy lại kết quả
  
 Điền lại đúng tên file khi code đã có.
