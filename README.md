@@ -30,49 +30,48 @@
  
 Mỗi vai giữ thư mục tương ứng để tránh xung đột khi merge.
  
-## 2. Chuẩn bị môi trường (Colab free)
  
-Cấu hình mục tiêu: GPU T4 (~15 GB). LLM ≤ 4B ở độ chính xác thường, hoặc tối đa 7–8B ở dạng 4-bit.
+## 2. Chuẩn bị môi trường (Kaggle)
  
-Ô đầu tiên của mỗi notebook:
+Nhóm chạy thí nghiệm trên **Kaggle Notebooks**. Cuối kỳ thử chạy lại một lần trên Colab để chắc.
+ 
+**Thiết lập một lần cho mỗi notebook:**
+1. *Session options → Accelerator:* chọn GPU (T4 hoặc P100). Chỉ bật khi cần chạy mô hình, để tiết kiệm giờ GPU của tuần.
+2. *Session options → Internet:* bật **On** (cần để `git clone`, `pip install`, tải mô hình; Kaggle có thể yêu cầu xác minh số điện thoại cho tài khoản).
+3. *Add-ons → Secrets:* thêm secret tên `GITHUB_TOKEN` (Personal Access Token của GitHub, quyền Contents read/write). Không dán token vào code.
+4. *Add Data:* thêm dataset dữ liệu của nhóm (xem mục 4); dữ liệu hiện ở `/kaggle/input/<tên-dataset>/`.
+ 
+**Ô đầu tiên của mỗi notebook:**
  
 ```python
-from google.colab import drive
-drive.mount('/content/drive')
+from kaggle_secrets import UserSecretsClient
+token = UserSecretsClient().get_secret("GITHUB_TOKEN")
  
-from getpass import getpass
-token = getpass('GitHub token: ')      # không dán token vào code
 !git clone https://{token}@github.com/<USER_HOẶC_ORG>/lm18-mt-hallucination.git
 %cd lm18-mt-hallucination
 !pip install -q -r requirements.txt
-```
+```  
+
+Link thư mục Drive để nộp: _dán link vào đây khi có_
  
-Thư mục dữ liệu trên Drive (mọi người dùng chung đường dẫn này):
+## 3. Tải HalOmi và đưa lên Kaggle
  
-```
-/content/drive/MyDrive/lm18/
-├── data/halomi/        # dữ liệu HalOmi
-├── data/thienkim/      # dữ liệu y học (không đưa lên GitHub)
-└── results/            # bản sao lưu CSV
-```
+1. Trong một notebook Kaggle đã bật Internet:
+   ```bash
+   !wget https://dl.fbaipublicfiles.com/nllb/halomi_release_v2.zip
+   !unzip -q halomi_release_v2.zip      # giải nén ra thư mục data/
+   ```
+2. Tải thư mục `data/` về máy, rồi trên Kaggle: *Datasets → New Dataset* → tên `lm18-data` → **Private** → tải lên `halomi_full.tsv` (và các file khác nếu cần) → *Share* với các bạn trong nhóm.
+3. Notebook nào cũng *Add Data* dataset này, đọc ở `/kaggle/input/lm18-data/`.
  
-Link thư mục Drive của nhóm: _dán link vào đây_
- 
-## 3. Tải HalOmi
- 
-```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/facebookresearch/stopes.git
-cd stopes && git sparse-checkout set demo/halomi
-```
- 
-Chép thư mục `halomi` vào `/MyDrive/lm18/data/halomi`. Dùng đúng cách chia của bài 1: dev là DE↔EN (301 cặp), test là 16 hướng (2.558 cặp); chỉ lấy bản dịch tự nhiên; gộp các mức bịa ít/vừa/nhiều thành nhãn "Hallucination".
- 
+HalOmi **không** có sẵn chia dev/test (README ghi vậy). Nhóm tự chia theo bài 1: dev là hướng DE↔EN (301 cặp), test là 16 hướng còn lại (2.558 cặp, bài 1 loại thêm sáu cặp nhạy cảm nên con số có thể lệch vài cặp); chỉ lấy `perturbation == natural`; gộp các mức bịa ít/vừa/nhiều thành nhãn "Hallucination". **ID** lấy theo số thứ tự dòng của `halomi_full.tsv` (`halomi_<số dòng, 5 chữ số>`), khớp với `row_id` trong các file token của HalOmi.
+
 ## 4. Cách chạy lại kết quả
  
 Điền lại đúng tên file khi code đã có.
  
 1. Đọc HalOmi và thống kê dữ liệu: `notebooks/01_halomi_stats.ipynb`
-2. MDetector truyền thống (độ dài, lặp, embedding) trên dev → `results/*.csv`
+2. Máy dò truyền thống (độ dài, lặp, embedding) trên dev → `results/*.csv`
 3. LLM trên dev: kiểm tra token nhãn và dấu của điểm; chọn prompt và ngưỡng, lưu vào `configs/`
 4. Khóa cấu hình, chạy test **đúng một lần**
 5. Chạy trên bộ Thiên kim (A: bản dịch máy thật, B: bản dịch bịa tạo thêm)
@@ -80,7 +79,7 @@ Chép thư mục `halomi` vào `/MyDrive/lm18/data/halomi`. Dùng đúng cách c
  
 ## 5. Chuẩn file kết quả (CSV)
  
-Mỗi detector xuất một file với các cột:
+Mỗi máy dò xuất một file với các cột:
  
 | Cột | Ý nghĩa |
 |---|---|
@@ -94,7 +93,8 @@ Mỗi detector xuất một file với các cột:
  
 Tên file: `results/<dataset>__<detector>__<yyyymmdd>.csv`
  
-## 7. Quy ước làm việc chung
+ 
+## 6. Quy ước làm việc chung
  
 - **Seed:** dùng một seed duy nhất (`42`) từ `configs/`.
 - **Không chỉnh prompt hay ngưỡng trên tập test.** Chọn trên dev (hoặc cross-validation) rồi đo test đúng một lần.
@@ -104,7 +104,7 @@ Tên file: `results/<dataset>__<detector>__<yyyymmdd>.csv`
 - **Số lần train:** tối đa 5 (Colab free). Phần bắt buộc chỉ dùng suy luận, không train. Ghi lại mỗi lần train vào `labels/train_log.md`.
 - **Dữ liệu sách:** không đưa lên GitHub. Chỉ commit nhãn, ID mẫu và cách tạo.
  
-## 8. Lịch và mốc
+## 7. Lịch và mốc
  
 | Mốc | Nội dung |
 |---|---|
@@ -114,7 +114,7 @@ Tên file: `results/<dataset>__<detector>__<yyyymmdd>.csv`
 | 27–30/12 | Kiểm tra định dạng ACL, trích dẫn, xuất PDF; nộp chậm nhất tối 30/12 |
 | 31/12 | Hạn chót, chỉ dùng làm ngày dự phòng |
  
-## 9. Nguồn và giấy phép
+## 8. Nguồn và giấy phép
  
 - HalOmi: Dale et al., 2023. https://arxiv.org/abs/2305.11746
 - Mã bài 1: https://github.com/kenza-ily/mt_hallucination_detection (ghi rõ phần kế thừa trong báo cáo)
