@@ -27,7 +27,7 @@ Trước khi đẩy lên repo, chạy: `python src/check_csv.py <file> --ids lab
 1. **Cao = nghi hơn.** Với cosine (càng cao càng giống) ghi `1 - cosine`. Các cột điểm có sẵn của HalOmi (`score_labse`, `score_blaser2_qe`...) đã đảo dấu theo hướng này.
 2. **Ngưỡng chỉ chọn trên dev** (`metrics.py` làm việc này), không chọn hay chỉnh trên test.
 
-## Nhãn và chia tập HalOmi (đã khớp dữ liệu thật)
+## Nhãn và chia tập HalOmi
 - Chỉ lấy `perturbation == natural` (2.865 dòng).
 - `class_hall`: `1_No_hallucination` → `label = 0`; `2_Small_`, `3_Partial_`, `4_Full_hallucination` → `label = 1`.
 - Dev = `deu_Latn_eng_Latn` + `eng_Latn_deu_Latn`; test = 16 hướng còn lại.
