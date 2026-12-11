@@ -2,13 +2,13 @@
 
 Bộ A dùng để đo các máy dò trên lỗi bịa **tự nhiên** của bản dịch Trung→Việt. Hai người rà **độc lập**, sau đó mới so và thảo luận.
 
-Số lượng (40 đoạn, 40 mục, chỉ bản dịch cải tiến) là đề xuất. Muốn nhẹ hơn thì giảm `N_S1`, `N_S2` trong script rồi chạy lại. Nên giữ hai tầng bằng nhau.
+Số lượng: 80 mục (80 đoạn, chỉ bản dịch cải tiến), chia 3 tầng ở mục 2. Muốn đổi thì sửa `N_S1`, `N_S2`, `N_S3` trong script rồi chạy lại.
 
 ## 1. Mỗi người nhận gì
 
 | File | Nội dung |
 |---|---|
-| `review_sheet.xlsx` | Sheet `review`: 40 mục rà. Mỗi dòng gồm: mã mục, số trang, đoạn chữ Hán nguồn, bản dịch máy, phần bản tham chiếu ứng với đoạn (`ref_estimate`), cột `ref_match` (`exact` hoặc `approx`, xem mục 7.1), và các cột trống để điền |
+| `review_sheet.xlsx` | Sheet `review`: 80 mục rà. Mỗi dòng gồm: mã mục, số trang, đoạn chữ Hán nguồn, bản dịch máy, phần bản tham chiếu ứng với đoạn (`ref_estimate`), cột `ref_match` (`exact` hoặc `approx`, xem mục 7.1), và các cột trống để điền |
 | | Sheet `ref_pages`: bản tham chiếu nguyên trang, mỗi trang một dòng, tra theo cột `page`. Sheet `codes`: mã lỗi phụ |
 
 Điền thẳng vào các ô **nền vàng** của sheet `review`; cột `label`, `severity`, `segment_type` bấm vào ô là có danh sách chọn. Ô quá dài (bản dịch lặp) bị cắt theo chiều cao dòng tối đa của Excel: bấm vào ô và đọc ở thanh công thức. Nộp lại file `.xlsx` đổi tên thành `review_sheet_<tên>.xlsx`.
@@ -23,13 +23,14 @@ Hai file này nằm trên Drive nhóm (`lm18/data/thienkim/bo_A/`), không đưa
 Script chọn mẫu là `src/thienkim/chon_mau_bo_A.py`, seed 42, danh sách ID nằm ở `label/setA_sample.csv`.
 
 - **Chỉ lấy nhánh `test_dich`.** Nhánh này dịch từ chữ Hán tham chiếu, nên lỗi trong bản dịch không bị lẫn với lỗi OCR. Nhánh `test_chuoi` để dành cho câu hỏi 3 (ảnh hưởng của OCR).
-- **Chỉ lấy trang nội dung**, bỏ bìa và mục lục.
+- **Chỉ lấy trang nội dung**, bỏ bìa, bìa trong, trang thông tin xuất bản (CIP) và mục lục.
 - **Chỉ rà bản dịch cải tiến** (Qwen2.5-3B-Instruct dịch nháp, Qwen2.5-7B-Instruct 4-bit hiệu đính, có bảng thuật ngữ), mỗi đoạn một mục. Bản baseline (Qwen2.5-7B dịch một lượt) không rà: nó hỏng kiểu chép nguyên chữ Hán và gần như không có ca bịa (ở `test_dich` chỉ 1 đoạn nghi bịa, bản cải tiến có 25).
-- **Tầng S1 (20 đoạn):** bản dịch bị cờ nghi bịa (lặp, dài bất thường, hoặc chạm trần token), không tính các đoạn gần như chưa dịch.
-- **Tầng S2 (20 đoạn):** chọn ngẫu nhiên trong các đoạn còn lại.
+- **Tầng S1 (22 đoạn, lấy hết):** bản dịch bị cờ nghi bịa (lặp, dài bất thường, hoặc chạm trần token), không tính các đoạn gần như chưa dịch.
+- **Tầng S2 (38 đoạn):** chọn ngẫu nhiên trong các đoạn không thuộc S1. Chọn trước S3, nên đây là mẫu ngẫu nhiên thật.
+- **Tầng S3 (20 đoạn):** trong các đoạn còn lại, lấy 20 đoạn mà một LLM ngoài nhóm (Gemini 3 Flash) gán sơ bộ là nghi bịa nhất. Cờ ở S1 chỉ bắt được kiểu lặp và dài bất thường; S3 để tìm thêm kiểu bịa trôi chảy, lạc ý. Nhãn của LLM **chỉ dùng để chọn mục**, không có trong phiếu và không thay nhãn người.
 - Thứ tự các mục đã bị trộn, nên người rà không biết mục nào thuộc tầng nào.
 
-Tầng S1 được chọn dựa trên chính các tín hiệu lặp và độ dài. Vì vậy, khi báo kết quả máy dò, **báo riêng S2 (ngẫu nhiên, không thiên vị)**. S1 chỉ dùng để phân tích ca bịa. Nếu gộp hai tầng thì phải ghi rõ trong báo cáo.
+S1 được chọn bằng chính tín hiệu lặp và độ dài, S3 bằng một LLM. Vì vậy, khi báo kết quả máy dò, **báo riêng S2 (ngẫu nhiên, không thiên vị)**. S1 và S3 dùng để có đủ ca bịa và phân tích. Nếu gộp các tầng thì phải ghi rõ trong báo cáo.
 
 ## 3. Nhãn chính (cột `label`)
 
@@ -95,8 +96,8 @@ Cột này không làm đổi nhãn chính.
 ### 7.1 Tìm phần khớp trong `ref_estimate`
 
 Bản tham chiếu do LLM dịch theo từng dòng chữ Hán của trang. Cột `ref_match` cho biết `ref_estimate` được cắt thế nào:
-- `exact` (32/40 mục): trang có số dòng Hán bằng số dòng Việt, nên `ref_estimate` là **đúng các dòng Việt ứng với các dòng Hán trong `source_zh`**, không dư. Đoạn nguồn bắt đầu hoặc kết thúc giữa dòng thì dòng đó vẫn được lấy nguyên.
-- `approx` (8/40 mục): trang lệch số dòng, nên script quy đổi theo tỷ lệ và **chừa thêm 1 dòng mỗi đầu**. Đầu và cuối của `ref_estimate` có thể thuộc đoạn trước, đoạn sau.
+- `exact` (64/80 mục): trang có số dòng Hán bằng số dòng Việt, nên `ref_estimate` là **đúng các dòng Việt ứng với các dòng Hán trong `source_zh`**, không dư. Đoạn nguồn bắt đầu hoặc kết thúc giữa dòng thì dòng đó vẫn được lấy nguyên.
+- `approx` (16/80 mục): trang lệch số dòng, nên script quy đổi theo tỷ lệ và **chừa thêm 1 dòng mỗi đầu**. Đầu và cuối của `ref_estimate` có thể thuộc đoạn trước, đoạn sau.
 
 Kể cả khi `exact`, nhìn lướt thấy `mt` và `ref_estimate` "không giống gì" vẫn là bình thường, vì bản dịch máy hay:
 - đảo thứ tự (đưa câu chủ trị lên trước danh sách vị thuốc),
@@ -120,7 +121,7 @@ Tên vị thuốc trong `mt` hay sai, chỉ dùng làm mốc những tên trùng
 - Mốc "Đại hoàng 2 lạng rưỡi" trong `mt` khớp "Đại hoàng hai lạng rưỡi" trong tham chiếu; mốc "二十味" khớp "Hai mươi vị thuốc trên". Phần khớp là danh sách "Mẫu mông, Hậu phác, Tiêu thạch… Đương quy nửa lạng" ở cuối.
 - So từng vị: `mt` có đủ 20 vị, sai tên nhiều ("hậu bạch" thay "Hậu phác"), không thêm vị nào → `no_hallucination` (Ví dụ 2 ở mục 8).
 
-Mỗi mục mất khoảng 2–3 phút, tổng 40 mục khoảng 1,5–2 giờ. Ghi lại thời gian thực tế.
+Mỗi mục mất khoảng 2–3 phút, tổng 80 mục khoảng 3–4 giờ. Nên chia 2 buổi và ghi lại thời gian thực tế.
 
 ## 8. Ví dụ (các đoạn này đã bị loại khỏi mẫu)
 

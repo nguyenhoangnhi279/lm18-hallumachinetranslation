@@ -10,10 +10,13 @@ Cách chọn (xem label/huong_dan_ra_bo_A.md mục 2):
   - Chỉ nhánh test_dich (nguồn là chữ Hán tham chiếu, tránh nhiễu OCR); chỉ trang nội dung.
   - Chỉ bản dịch cải tiến (chốt 11/12/2026); mỗi đoạn một mục.
   - Tầng S1: đoạn là ứng viên bịa (không tính đoạn chưa dịch).
-  - Tầng S2: chọn ngẫu nhiên trong các ID còn lại.
+  - Tầng S2: chọn ngẫu nhiên trong các đoạn không thuộc S1 (mẫu ngẫu nhiên thật, chọn TRƯỚC S3).
+  - Tầng S3: trong các đoạn còn lại, lấy các đoạn LLM gán sơ bộ nghi bịa nhất (--llm, file llm_prelabel.jsonl
+    do Gemini 3 Flash sinh, xem kbench/lm18_soloc.py). LLM chỉ dùng để chọn ca, không thay nhãn người.
   - Bỏ các ID dùng làm ví dụ trong hướng dẫn.
 
-Chạy: python src/thienkim/chon_mau_bo_A.py --data D:/lm18_data/thienkim --out D:/lm18_data/thienkim/bo_A
+Chạy: python src/thienkim/chon_mau_bo_A.py --data D:/lm18_data/thienkim --out D:/lm18_data/thienkim/bo_A \
+        --llm D:/lm18_data/thienkim/llm_prelabel.jsonl
 """
 import argparse
 import csv
@@ -25,8 +28,9 @@ from build_thienkim import HE_DUNG, make_id, ref_exact, ref_slice
 from phieu_xlsx import write_review_xlsx
 
 SEED = 42
-N_S1 = 20
-N_S2 = 20
+N_S1 = 22  # lấy hết ứng viên (22 đoạn)
+N_S2 = 38
+N_S3 = 20
 # đoạn đã dùng làm ví dụ trong hướng dẫn, không đưa vào mẫu
 VI_DU = {"p31|0", "p35|0", "p68|4", "p69|4", "p123|3"}
 
@@ -47,6 +51,7 @@ def main():
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--repo", default=".", help="thư mục repo, để ghi label/setA_sample.csv")
+    ap.add_argument("--llm", default=None, help="llm_prelabel.jsonl (id theo chuẩn tkA_...), để chọn tầng S3")
     a = ap.parse_args()
     data, out = Path(a.data), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -63,6 +68,19 @@ def main():
     rng = random.Random(SEED)
     chon = [(i, "S1") for i in rng.sample(s1, min(N_S1, len(s1)))] + \
            [(i, "S2") for i in rng.sample(con_lai, min(N_S2, len(con_lai)))]
+    if a.llm:
+        diem = {}
+        for l in open(a.llm, encoding="utf-8"):
+            v = json.loads(l)
+            diem[v["id"]] = v["score"] if v["hallucination"] else min(v["score"], 49)
+        da_chon = {i for i, _ in chon}
+        thieu = [i for i in con_lai if make_id(i, "test_dich", theo_id[i]["he_dich"]) not in diem]
+        if thieu:
+            raise SystemExit(f"llm_prelabel thiếu {len(thieu)} đoạn, chạy lại kbench/lm18_soloc.py cho đủ")
+        ung = [i for i in con_lai if i not in da_chon]
+        rng.shuffle(ung)  # hòa điểm thì theo thứ tự ngẫu nhiên cố định
+        ung.sort(key=lambda i: -diem[make_id(i, "test_dich", theo_id[i]["he_dich"])])
+        chon += [(i, "S3") for i in ung[:N_S3]]
 
     muc = []
     for doan_id, tang in chon:
