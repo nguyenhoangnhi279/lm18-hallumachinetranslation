@@ -31,7 +31,7 @@ def main():
     ap = argparse.ArgumentParser(description="Chạy máy dò tỷ lệ độ dài (length).")
     ap.add_argument("--tsv", default=None, help="Đường dẫn tới halomi_full.tsv")
     ap.add_argument("--meta", default=None, help="Hoặc đường dẫn tới meta_<dataset>.csv")
-    ap.add_argument("--dataset", default="halomi_dev")
+    ap.add_argument("--dataset", default=None, help="halomi_dev | halomi_test | thienkim_A | ... (bắt buộc khi dùng --meta)")
     ap.add_argument("--split", choices=["dev", "test"], default=None)
     ap.add_argument("--ids", default=None, help="File ids chuẩn để đối chiếu/khớp thứ tự")
     ap.add_argument("--unit", choices=["char", "word"], default="char")
@@ -51,7 +51,7 @@ def main():
         threshold=a.threshold,
         objective=a.objective,
     )
-    out_path = save_and_verify(res_df, a.out_dir, a.dataset, "length", date_str=a.date, ids_path=a.ids)
+    out_path = save_and_verify(res_df, a.out_dir, str(res_df["dataset"].iloc[0]), "length", date_str=a.date, ids_path=a.ids)
     print_summary(res_df, used_thr, out_path)
 
 

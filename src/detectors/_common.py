@@ -18,10 +18,13 @@ from metrics import best_threshold, compute_metrics, per_direction  # noqa: E402
 OUT_COLUMNS = ["id", "dataset", "direction", "group", "detector", "score", "pred", "label", "time_ms", "model"]
 
 
-def load_input_df(tsv_path=None, meta_path=None, dataset="halomi_dev", split=None, ids_path=None):
+def load_input_df(tsv_path=None, meta_path=None, dataset=None, split=None, ids_path=None):
     """Đọc dữ liệu đầu vào từ `halomi_full.tsv` hoặc từ file `meta_<dataset>.csv`."""
     if meta_path:
+        if not dataset:
+            raise ValueError("Dùng --meta thì phải truyền --dataset (ví dụ thienkim_A) để tên file và cột `dataset` đúng.")
         return load_meta_csv(meta_path, dataset=dataset, ids_path=ids_path)
+    dataset = dataset or "halomi_dev"
     if split is None and dataset in {"halomi_dev", "halomi_test"}:
         split = dataset.split("_", 1)[1]
     return load_halomi(tsv_path, split=split, ids_path=ids_path)
@@ -51,8 +54,11 @@ def run_detector(df, detector_name, score_fn, model_name, dataset=None, threshol
         labels_series = pd.Series([pd.NA] * len(df), dtype="Int64")
 
     used_thr = threshold
-    if used_thr is None and has_valid_labels and not raw_labels.isna().any():
+    # Chỉ được chọn ngưỡng trên tập dev. Tập test/Thiên kim phải truyền --threshold (hoặc để trống `pred`).
+    if used_thr is None and ds_name.endswith("_dev") and has_valid_labels and not raw_labels.isna().any():
         used_thr, _ = best_threshold(scores, raw_labels.astype(int), objective=objective)
+    elif used_thr is None:
+        print(f"Lưu ý: không chọn ngưỡng trên `{ds_name}` (chỉ chọn trên *_dev); cột `pred` để trống. Truyền --threshold lấy từ dev để điền `pred`.")
 
     if used_thr is not None:
         pred_series = pd.Series([1 if s >= used_thr else 0 for s in scores], dtype="Int64")

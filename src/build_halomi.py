@@ -1,11 +1,11 @@
 """Tạo ID, group, nhãn và chia dev/test cho HalOmi.
 
 Chạy một lần (trên Kaggle hoặc máy), kết quả cố định cho cả nhóm:
-    python src/build_halomi.py --tsv /kaggle/input/lm18-data/halomi_full.tsv --out labels
+    python src/build_halomi.py --tsv /kaggle/input/lm18-data/halomi_full.tsv --out label
 
 Tạo:
-    labels/meta_halomi_dev.csv, labels/meta_halomi_test.csv   (bảng meta, xem CSV_STANDARD.md mục 7)
-    labels/ids_halomi_dev.txt,  labels/ids_halomi_test.txt    (danh sách ID chuẩn)
+    label/meta_halomi_dev.csv, label/meta_halomi_test.csv   (bảng meta, xem CSV_STANDARD.md mục 7)
+    label/ids_halomi_dev.txt,  label/ids_halomi_test.txt    (danh sách ID chuẩn)
 """
 import argparse
 import hashlib
@@ -30,7 +30,7 @@ def build(tsv):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tsv", required=True)
-    ap.add_argument("--out", default="labels")
+    ap.add_argument("--out", default="label")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 

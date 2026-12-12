@@ -1,11 +1,11 @@
 # Chuẩn CSV
 
-Trước khi đẩy lên repo, chạy: `python src/check_csv.py <file> --ids labels/ids_<dataset>.txt`.
+Trước khi đẩy lên repo, chạy: `python src/check_csv.py <file> --ids label/ids_<dataset>.txt`.
 
 ## Quy tắc
 - Một file = **một deteector trên một tập dữ liệu**; một dòng = một cặp (nguồn, bản dịch).
 - CSV UTF-8, có dòng tiêu đề. **Không ghi văn bản nguồn/bản dịch** vào file này (văn bản nằm ở bảng meta, nối bằng `id`).
-- Mọi detector dùng **cùng danh sách ID** (`labels/ids_halomi_dev.txt`, `ids_halomi_test.txt`).
+- Mọi detector dùng **cùng danh sách ID** (`label/ids_halomi_dev.txt`, `ids_halomi_test.txt`).
 - Tên file: `results/<dataset>__<detector>__<yyyymmdd>.csv`, ví dụ `results/halomi_dev__length__20261210.csv`.
 
 ## Cột
@@ -34,7 +34,7 @@ Trước khi đẩy lên repo, chạy: `python src/check_csv.py <file> --ids lab
 - `python src/build_halomi.py` tạo ID, `group`, nhãn, bảng meta và danh sách ID.
 
 ## Bảng meta (cho phân tích lỗi)
-`labels/meta_<dataset>.csv` chứa `id, group, direction, src_text, mt_text, label` và cột riêng của từng tập (HalOmi: `class_hall`; Thiên kim A: `branch, page, seg, ref_text, review_1, review_2`; Thiên kim B: `orig_id, variant, donor_id`). Dữ liệu sách để trong Kaggle Dataset private, không đẩy lên GitHub.
+`label/meta_<dataset>.csv` chứa `id, group, direction, src_text, mt_text, label` và cột riêng của từng tập (HalOmi: `class_hall`; Thiên kim A: `branch, page, seg, ref_text, review_1, review_2`; Thiên kim B: `orig_id, variant, donor_id`). Dữ liệu sách để trong Kaggle Dataset private, không đẩy lên GitHub.
 
 ## Ví dụ
 ```
