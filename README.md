@@ -16,7 +16,7 @@
 .
 ├── README.md
 ├── requirements.txt
-├── configs/            # prompt, ngưỡng chọn trên dev, seed
+├── config/            # prompt, ngưỡng chọn trên dev, seed
 ├── src/
 │   ├── utils.py        # đặt seed, đọc/ghi CSV
 │   ├── data_halomi.py  # đọc HalOmi, thống kê dữ liệu
@@ -24,7 +24,7 @@
 │   └── detectors/      # length.py, repeat.py, embedding.py, llm.py
 ├── notebooks/          # chạy trên Colab (đánh số theo thứ tự)
 ├── results/            # CSV điểm theo ID (file nhỏ)
-├── labels/             # nhãn rà tay, danh sách ID test, nhật ký gán nhãn
+├── label/             # nhãn rà tay, danh sách ID test, nhật ký gán nhãn
 └── data/               # KHÔNG commit (nằm trên Drive)
 ```
  
@@ -72,7 +72,7 @@ HalOmi **không** có sẵn chia dev/test (README ghi vậy). Nhóm tự chia th
  
 1. Đọc HalOmi và thống kê dữ liệu: `notebooks/01_halomi_stats.ipynb`
 2. Máy dò truyền thống (độ dài, lặp, embedding) trên dev → `results/*.csv`
-3. LLM trên dev: kiểm tra token nhãn và dấu của điểm; chọn prompt và ngưỡng, lưu vào `configs/`
+3. LLM trên dev: kiểm tra token nhãn và dấu của điểm; chọn prompt và ngưỡng, lưu vào `config/`
 4. Khóa cấu hình, chạy test **đúng một lần**
 5. Chạy trên bộ Thiên kim (A: bản dịch máy thật, B: bản dịch bịa tạo thêm)
 6. Tính MCC/F1/PR-AUC/AUROC và bootstrap: `src/metrics.py`
@@ -96,12 +96,12 @@ Tên file: `results/<dataset>__<detector>__<yyyymmdd>.csv`
  
 ## 6. Quy ước làm việc chung
  
-- **Seed:** dùng một seed duy nhất (`42`) từ `configs/`.
+- **Seed:** dùng một seed duy nhất (`42`) từ `config/`.
 - **Không chỉnh prompt hay ngưỡng trên tập test.** Chọn trên dev (hoặc cross-validation) rồi đo test đúng một lần.
 - **Ghi lại phiên bản:** tên checkpoint mô hình, ngày chạy, cấu hình.
 - **Nhánh:** làm trên nhánh `feat/<tên>-<việc>`, mở Pull Request vào `main`. Không sửa trực tiếp `main`.
 - **Notebook:** xóa output trước khi commit (*Edit → Clear all outputs*).
-- **Số lần train:** tối đa 5 (Colab free). Phần bắt buộc chỉ dùng suy luận, không train. Ghi lại mỗi lần train vào `labels/train_log.md`.
+- **Số lần train:** tối đa 5 (Colab free). Phần bắt buộc chỉ dùng suy luận, không train. Ghi lại mỗi lần train vào `label/train_log.md`.
 - **Dữ liệu sách:** không đưa lên GitHub. Chỉ commit nhãn, ID mẫu và cách tạo.
  
 ## 7. Lịch và mốc

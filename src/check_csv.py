@@ -1,10 +1,10 @@
 """Kiểm tra file CSV điểm theo chuẩn.
 Dùng:
     python src/check_csv.py results/halomi_dev__length__20261210.csv
-    python src/check_csv.py results/halomi_dev__length__20261210.csv --ids labels/ids_halomi_dev.txt
+    python src/check_csv.py results/halomi_dev__length__20261210.csv --ids label/ids_halomi_dev.txt
 Trong Python:
     from check_csv import check_csv
-    df = check_csv("results/....csv", ids_path="labels/ids_halomi_dev.txt")
+    df = check_csv("results/....csv", ids_path="label/ids_halomi_dev.txt")
 """
 import argparse
 import math
@@ -105,4 +105,4 @@ if __name__ == "__main__":
         sys.exit(1)
     print(f"OK: {len(d)} dòng, dataset={d['dataset'].iloc[0]}, detector={d['detector'].iloc[0]}")
     from check_csv import check_csv
-    df = check_csv("results/....csv", ids_path="labels/ids_halomi_dev.txt")
+    df = check_csv("results/....csv", ids_path="label/ids_halomi_dev.txt")

@@ -1,0 +1,10 @@
+           detector  thr_dev  dev_mcc  test_MCC         MCC_CI  test_F1  macro_F1  PR_AUC  AUROC
+       halomi_labse  -0.3853    0.772     0.443 [0.406, 0.478]    0.560     0.713   0.640  0.825
+halomi_sonar_cosine  -0.2971    0.676     0.318 [0.281, 0.354]    0.283     0.571   0.620  0.790
+  halomi_blaser2_qe  -3.2159    0.725     0.317 [0.272, 0.359]    0.446     0.644   0.579  0.778
+       halomi_laser  -0.6578    0.502     0.229 [0.190, 0.273]    0.376     0.601   0.450  0.697
+    halomi_comet_qe   1.2733    0.487     0.389 [0.366, 0.415]    0.570     0.611   0.389  0.711
+        halomi_xnli  -0.7585    0.509     0.354 [0.324, 0.384]    0.554     0.602   0.388  0.704
+    halomi_log_loss   1.1834    0.581     0.257 [0.216, 0.304]    0.415     0.620   0.476  0.728
+
+Đã ghi các file CSV chuẩn vào results/ (đều qua check_csv). Đối chiếu MCC trung bình với Hình 2 của bài 1.

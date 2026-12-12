@@ -190,7 +190,7 @@ if __name__ == "__main__":
     if a.dev and a.test:
         dev, test = load_run(a.dev), load_run(a.test)
         thr, dev_val = best_threshold(dev["score"], dev["label"], a.objective)
-        print(f"Ngưỡng chọn trên dev theo {a.objective.upper()}: {thr:.4f} ({a.objective.upper()} dev = {dev_val:.3f})  <- ghi vào configs/")
+        print(f"Ngưỡng chọn trên dev theo {a.objective.upper()}: {thr:.4f} ({a.objective.upper()} dev = {dev_val:.3f})  <- ghi vào config/")
         res = compute_metrics(test["score"], test["label"], thr)
         lo, hi = bootstrap_ci(test, thr, "MCC", a.n_boot)
         print("Test:", {k: round(v, 4) if isinstance(v, float) else v for k, v in res.items()})
