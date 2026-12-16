@@ -30,18 +30,16 @@ def load_input_df(tsv_path=None, meta_path=None, dataset=None, split=None, ids_p
     return load_halomi(tsv_path, split=split, ids_path=ids_path)
 
 
-def run_detector(df, detector_name, score_fn, model_name, dataset=None, threshold=None, objective="mcc"):
-    """Chạy `score_fn(src_text, mt_text)` trên từng dòng, tính `time_ms`, chọn/áp ngưỡng và trả về DataFrame chuẩn."""
-    scores = []
-    times_ms = []
-    for src_text, mt_text in zip(df["src_text"], df["mt_text"]):
-        t0 = time.perf_counter()
-        s = float(score_fn(src_text, mt_text))
-        dt_ms = (time.perf_counter() - t0) * 1000.0
-        if not math.isfinite(s):
+def build_result_df(df, detector_name, scores, times_ms, model_name, dataset=None, threshold=None, objective="mcc"):
+    """Đóng gói điểm và thời gian chạy theo batch thành DataFrame."""
+    if len(scores) != len(df) or len(times_ms) != len(df):
+        raise ValueError(f"Số phần tử không khớp: df={len(df)}, scores={len(scores)}, times_ms={len(times_ms)}")
+    clean_scores = []
+    for s in scores:
+        val = float(s)
+        if not math.isfinite(val):
             raise ValueError(f"Điểm không hữu hạn từ {detector_name}: {s!r}")
-        scores.append(s)
-        times_ms.append(round(dt_ms, 4))
+        clean_scores.append(val)
 
     ds_name = dataset if dataset is not None else str(df["dataset"].iloc[0])
 
@@ -56,12 +54,12 @@ def run_detector(df, detector_name, score_fn, model_name, dataset=None, threshol
     used_thr = threshold
     # Chỉ được chọn ngưỡng trên tập dev. Tập test/Thiên kim phải truyền --threshold (hoặc để trống `pred`).
     if used_thr is None and ds_name.endswith("_dev") and has_valid_labels and not raw_labels.isna().any():
-        used_thr, _ = best_threshold(scores, raw_labels.astype(int), objective=objective)
+        used_thr, _ = best_threshold(clean_scores, raw_labels.astype(int), objective=objective)
     elif used_thr is None:
         print(f"Lưu ý: không chọn ngưỡng trên `{ds_name}` (chỉ chọn trên *_dev); cột `pred` để trống. Truyền --threshold lấy từ dev để điền `pred`.")
 
     if used_thr is not None:
-        pred_series = pd.Series([1 if s >= used_thr else 0 for s in scores], dtype="Int64")
+        pred_series = pd.Series([1 if s >= used_thr else 0 for s in clean_scores], dtype="Int64")
     else:
         pred_series = pd.Series([pd.NA] * len(df), dtype="Int64")
 
@@ -71,14 +69,37 @@ def run_detector(df, detector_name, score_fn, model_name, dataset=None, threshol
         "direction": df["direction"].astype(str).tolist(),
         "group": df["group"].astype(str).tolist(),
         "detector": [detector_name] * len(df),
-        "score": scores,
+        "score": clean_scores,
         "pred": pred_series,
         "label": labels_series,
-        "time_ms": times_ms,
+        "time_ms": [round(float(t), 4) for t in times_ms],
         "model": [model_name] * len(df),
     })[OUT_COLUMNS]
 
     return out, used_thr
+
+
+def run_detector(df, detector_name, score_fn, model_name, dataset=None, threshold=None, objective="mcc"):
+    """Chạy `score_fn(src_text, mt_text)` trên từng dòng, tính `time_ms`, chọn/áp ngưỡng và trả về DataFrame chuẩn."""
+    scores = []
+    times_ms = []
+    for src_text, mt_text in zip(df["src_text"], df["mt_text"]):
+        t0 = time.perf_counter()
+        s = float(score_fn(src_text, mt_text))
+        dt_ms = (time.perf_counter() - t0) * 1000.0
+        scores.append(s)
+        times_ms.append(round(dt_ms, 4))
+
+    return build_result_df(
+        df=df,
+        detector_name=detector_name,
+        scores=scores,
+        times_ms=times_ms,
+        model_name=model_name,
+        dataset=dataset,
+        threshold=threshold,
+        objective=objective,
+    )
 
 
 def save_and_verify(result_df, out_dir, dataset, detector_name, date_str=None, ids_path=None):
