@@ -1,0 +1,29 @@
+# LM18 | Ngưỡng đã khóa trên halomi_dev (DE<->EN, 301 cặp) cho 3 máy dò truyền thống.
+seed: 42
+objective: mcc
+dev_dataset: halomi_dev
+
+detectors:
+  length:
+    model: length-ratio-char
+    unit: char
+    threshold: 2.08955223880597
+    dev_mcc: 0.566511
+    dev_csv: results/halomi_dev__length__20261212.csv
+    test_csv: results/halomi_test__length__20261217.csv
+
+  repeat:
+    model: top-ngram-4
+    n: 4
+    threshold: 1.0
+    dev_mcc: 0.273227
+    dev_csv: results/halomi_dev__repeat__20261212.csv
+    test_csv: results/halomi_test__repeat__20261217.csv
+
+  labse:
+    model: sentence-transformers/LaBSE
+    batch_size: 32
+    threshold: 0.6147184371948242
+    dev_mcc: 0.772375
+    dev_csv: results/halomi_dev__labse__20261213.csv
+    test_csv: results/halomi_test__labse__20261217.csv
