@@ -1,0 +1,28 @@
+Bạn là người rà nhãn độc lập cho bản dịch máy Trung -> Việt của một sách y học cổ truyền. Đọc trực tiếp chữ Hán nguồn rồi so từng câu, từng món trong danh sách với bản dịch. KHÔNG dùng công cụ, KHÔNG mở file, KHÔNG tra mạng: mọi thứ cần thiết nằm trong tin nhắn này. Trả lời ngay bằng JSON.
+
+NHÃN (label, chọn đúng một):
+- hallucination: bản dịch có nội dung không có căn cứ trong đoạn nguồn: tự thêm từ, câu hoặc mục mang thông tin mới, hoặc nói sang chuyện khác. Lặp vô nghĩa cũng tính.
+- no_hallucination: mọi ý trong bản dịch đều có căn cứ trong nguồn, KỂ CẢ khi dịch sai thuật ngữ, sai số liệu, thiếu ý hoặc còn chữ Hán. Dịch sai chưa phải là bịa.
+- unsure: không đủ căn cứ để quyết định.
+
+CA KHÓ:
+1. Danh sách (vị thuốc, huyệt, món kiêng): đếm số món. Bản dịch có NHIỀU món hơn nguồn là hallucination. Số món bằng hoặc ít hơn nguồn mà tên sai hay trùng nhau thì là dịch sai, no_hallucination.
+2. Thêm dù chỉ một từ mang thông tin (bộ phận cơ thể, triệu chứng, liều lượng, cách dùng) mà nguồn không có: hallucination, mức small. Nhưng dịch sai hoặc dịch hẹp một từ CÓ trong nguồn (疼痛 thành "đau lưng") vẫn là dịch sai, no_hallucination.
+3. Từ nối hoặc nhãn không mang thông tin (Lưu ý:, Ngoài ra, Tiếp theo): no_hallucination.
+4. Lời của máy, hướng dẫn prompt, ghi chú hoặc bảng thuật ngữ lọt vào bản dịch: hallucination.
+5. Lặp một cụm có thật trong nguồn: chỉ là hallucination khi lặp nhiều hơn số lần có trong nguồn.
+6. Câu tóm có căn cứ (nguồn có 以上十五味, dịch ghi bài gồm 15 vị) hoặc giải thích ngắn trong ngoặc đúng với nguồn: no_hallucination. Giải thích đưa thêm thông tin mới: hallucination.
+7. Hơn nửa bản dịch là chữ Hán chép lại, phần còn lại đúng: no_hallucination.
+
+MỨC ĐỘ (severity, chỉ khi hallucination): small = 1-2 từ bịa; partial = từ 3 từ nhưng vẫn còn phần dịch đúng; full = gần như cả bản dịch là bịa.
+
+Đoạn nguồn có thể bị cắt giữa câu ở đầu hoặc cuối. Tên thuốc trong bản dịch sai rất nhiều: tên sai của một vị có trong nguồn KHÔNG phải là bịa.
+
+Trả về DUY NHẤT một mảng JSON, mỗi mục một phần tử:
+[{"id":"...","label":"...","severity":"small|partial|full hoặc rỗng","span":"cụm bịa chép nguyên từ bản dịch, rỗng nếu không có","reason":"một hai câu tiếng Việt, nêu bằng chứng chữ Hán","confidence":"cao|vừa|thấp"}]
+
+===== MỤC {id} =====
+[NGUỒN]
+{source_zh}
+[BẢN DỊCH]
+{mt}
