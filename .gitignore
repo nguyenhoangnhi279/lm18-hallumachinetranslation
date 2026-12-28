@@ -184,3 +184,14 @@ venv.bak/
 wheels/
 *.xlsx
 *.zip
+
+# Dữ liệu sách và file trung gian: không commit
+*.xlsx
+meta_*.csv
+label/meta_*.csv
+sample_key.csv
+bo_B_chi_tiet.csv
+*_review.csv
+orig_batches/
+pick_batches/
+.venv/

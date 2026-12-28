@@ -37,8 +37,16 @@ def metrics_subset(d):
     if 0 < y.sum() < len(y):
         out["AUROC"] = round(float(roc_auc_score(y, s)), 3)
         out["PR_AUC"] = round(float(average_precision_score(y, s)), 3)
+        rng = np.random.default_rng(42)
+        bs = []
+        for _ in range(1000):
+            i = rng.integers(0, len(y), len(y))
+            if 0 < y[i].sum() < len(i):
+                bs.append(roc_auc_score(y[i], s[i]))
+        out["AUROC_CI95"] = f"[{np.percentile(bs, 2.5):.2f}, {np.percentile(bs, 97.5):.2f}]" if bs else ""
     else:
         out["AUROC"] = out["PR_AUC"] = np.nan
+        out["AUROC_CI95"] = ""
     for k in (5, 10):
         v = prec_at_k(s, y, k)
         out[f"P@{k}"] = None if np.isnan(v) else round(v, 3)
@@ -53,6 +61,10 @@ def main():
     ap.add_argument("--key-id-col", default="id")
     ap.add_argument("--key-tier-col", default="tier")
     ap.add_argument("--show-top", type=int, default=0)
+    ap.add_argument("--exclude", nargs="*", default=[],
+                    help="Loại khỏi đánh giá: id meta hoặc item_id trong sample_key (ví dụ A014) - mục chưa chốt nhãn")
+    ap.add_argument("--severity", help="CSV có cột id,severity (setA_labels.csv); bật thêm dòng '(bỏ small)'")
+    ap.add_argument("--key-item-col", default="item_id")
     a = ap.parse_args()
 
     meta = pd.read_csv(a.meta, encoding="utf-8-sig", dtype={"id": str})
@@ -60,11 +72,24 @@ def main():
     if (meta["label"].notna() & ~lab.isin([0, 1])).any():
         sys.exit("Cột `label` của meta chỉ nhận 0, 1 hoặc trống.")
     meta = meta.assign(label=lab)[["id", "label"]]
+    key_df = None
+    if a.key:
+        key_df = pd.read_csv(a.key, encoding="utf-8-sig", dtype=str)
+    excl = set(a.exclude)
+    if key_df is not None and a.key_item_col in key_df.columns and a.key_id_col in key_df.columns:
+        excl |= set(key_df.loc[key_df[a.key_item_col].isin(a.exclude), a.key_id_col])
+    if excl:
+        hit = meta["id"].isin(excl)
+        print(f"Loại {int(hit.sum())} mục khỏi đánh giá (chưa chốt): {sorted(excl & set(meta['id']))}")
+        meta.loc[hit, "label"] = np.nan
+    sev = None
+    if a.severity:
+        sev = pd.read_csv(a.severity, dtype=str)[["id", "severity"]]
     print(f"Meta: {len(meta)} dòng, có nhãn {int(meta['label'].notna().sum())}, "
           f"Hallucination {int((meta['label'] == 1).sum())}, Bình thường {int((meta['label'] == 0).sum())}")
     tiers = None
     if a.key:
-        key = pd.read_csv(a.key, encoding="utf-8-sig", dtype=str)
+        key = key_df
         miss = [c for c in (a.key_id_col, a.key_tier_col) if c not in key.columns]
         if miss:
             sys.exit(f"sample_key thiếu cột {miss}. Cột hiện có: {list(key.columns)}. Dùng --key-id-col / --key-tier-col.")
@@ -82,10 +107,16 @@ def main():
         if tiers is not None:
             d = d.merge(tiers, on="id", how="left")
         labeled = d.dropna(subset=["label"])
+        if sev is not None:
+            labeled = labeled.merge(sev, on="id", how="left")
         subsets = {"tất cả có nhãn": labeled}
         if tiers is not None:
             for t, g in labeled.groupby("tier"):
                 subsets[f"{t}" + (" (ngẫu nhiên)" if t == "S2" else "")] = g
+        if sev is not None:
+            for name, g in list(subsets.items()):
+                keep = ~((g["label"] == 1) & (g["severity"] == "small"))
+                subsets[name + " (bỏ small)"] = g[keep]
         for name, g in subsets.items():
             allrows.append({"detector": det, "tập": name, **metrics_subset(g)})
         if a.show_top:
@@ -96,6 +127,9 @@ def main():
         sys.exit("Không có file nào dùng được.")
     t = pd.DataFrame(allrows)
     print("\n" + t.to_string(index=False))
+    one = t[t["AUROC"].isna()]
+    if len(one):
+        print("[LƯU Ý] Không tính được AUROC (chỉ có một lớp) ở:", sorted(set(one["tập"])))
     few = t[(t["n_pos"] < 10)]
     if len(few):
         print(f"\n[LƯU Ý] {few[['tập']].drop_duplicates().shape[0]} tập có dưới 10 ca Hallucination: chỉ dùng để mô tả, không kết luận bằng con số.")
