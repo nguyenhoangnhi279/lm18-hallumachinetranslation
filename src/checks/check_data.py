@@ -95,8 +95,11 @@ def cmd_thienkim(a):
         empty = df[c].isna() | (df[c].astype(str).str.strip() == "")
         if empty.any(): rep.err(f"`{c}` rỗng ở {int(empty.sum())} dòng")
     if "pair_ids" in df.columns:
+        import re as _re
         ch = df[df["pair_ids"].notna()]
-        bad = ch[~ch["pair_ids"].isin(df["id"])]
+        known = set(df["id"])
+        # pair_ids có thể là một danh sách id cách nhau bằng dấu phẩy/chấm phẩy/khoảng trắng
+        bad = ch[ch["pair_ids"].map(lambda v: any(t not in known for t in _re.split(r"[;,| ]+", str(v)) if t))]
         if len(bad): rep.warn(f"`pair_ids` trỏ tới id không có trong file: {len(bad)}/{len(ch)} dòng, ví dụ {bad['id'].head(2).tolist()}")
         else: rep.ok("`pair_ids` đều trỏ được")
     lab = pd.to_numeric(df["label"], errors="coerce")

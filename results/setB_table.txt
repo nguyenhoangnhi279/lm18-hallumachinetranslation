@@ -1,0 +1,20 @@
+
+       detector kiểu lỗi  n_gốc  AUROC   AUROC_CI95  win_rate     win_CI95
+          labse   clause     50  0.610 [0.58, 0.66]     0.920 [0.84, 0.98]
+          labse   repeat     50  0.450 [0.41, 0.48]     0.300 [0.18, 0.42]
+          labse     swap     50  0.995 [0.99, 1.00]     1.000 [1.00, 1.00]
+          labse   tất cả     50  0.685 [0.67, 0.70]     0.740 [0.69, 0.79]
+         length   clause     50  0.498 [0.47, 0.52]     0.430 [0.29, 0.57]
+         length   repeat     50  0.969 [0.94, 0.99]     1.000 [1.00, 1.00]
+         length     swap     50  0.548 [0.48, 0.62]     0.560 [0.42, 0.69]
+         length   tất cả     50  0.672 [0.64, 0.70]     0.663 [0.61, 0.72]
+llm_qwen7b_4bit   clause     50  0.875 [0.82, 0.93]     0.960 [0.90, 1.00]
+llm_qwen7b_4bit   repeat     50  0.782 [0.72, 0.85]     0.940 [0.86, 1.00]
+llm_qwen7b_4bit     swap     50  0.984 [0.97, 1.00]     1.000 [1.00, 1.00]
+llm_qwen7b_4bit   tất cả     50  0.880 [0.85, 0.92]     0.967 [0.93, 0.99]
+         repeat   clause     50  0.470 [0.43, 0.50]     0.470 [0.43, 0.50]
+         repeat   repeat     50  1.000 [1.00, 1.00]     1.000 [1.00, 1.00]
+         repeat     swap     50  0.560 [0.51, 0.62]     0.560 [0.51, 0.62]
+         repeat   tất cả     50  0.677 [0.66, 0.70]     0.677 [0.66, 0.70]
+
+[LƯU Ý] Lỗi tổng hợp dễ hơn lỗi tự nhiên; repeat/length gần như được thiết kế để bắt repeat/clause (vòng tròn). Chỉ dùng để so máy dò nào bắt kiểu lỗi nào, không dùng để kết luận máy dò 'tốt' nói chung.
