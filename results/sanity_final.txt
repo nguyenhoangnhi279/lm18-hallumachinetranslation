@@ -1,0 +1,35 @@
+                     detector  dev_MCC  test_MCC  dev_AUROC  test_AUROC  pred_pos_rate  true_pos_rate  oracle_test_MCC(chẩn đoán)  AUROC_huong_min  AUROC_huong_max so_huong_<0.55
+fusion_labse_llm_qwen14b_4bit    0.818     0.476      0.937       0.841          0.330          0.275                       0.487            0.556            0.937           0/16
+ fusion_labse_llm_qwen7b_4bit    0.777     0.462      0.938       0.837          0.403          0.275                       0.485            0.550            0.980           0/16
+            halomi_blaser2_qe    0.725     0.317      0.916       0.778          0.166          0.275                       0.367            0.540            0.942           1/16
+              halomi_comet_qe    0.487     0.389      0.846       0.711          0.619          0.275                       0.397            0.539            0.990           1/16
+                 halomi_labse    0.772     0.443      0.932       0.825          0.193          0.275                       0.482            0.517            0.954           1/16
+                 halomi_laser    0.502     0.229      0.858       0.697          0.162          0.275                       0.265            0.572            0.892           0/16
+              halomi_log_loss    0.581     0.257      0.830       0.728          0.185          0.275                       0.325            0.559            0.987           0/16
+          halomi_sonar_cosine    0.676     0.318      0.891       0.790          0.053          0.275                       0.397            0.583            0.938           0/16
+                  halomi_xnli    0.509     0.354      0.861       0.704          0.603          0.275                       0.357            0.342            0.888           7/16
+                        labse    0.772     0.443      0.932       0.825          0.193          0.275                       0.482            0.517            0.954           1/16
+                       length    0.567     0.047      0.712       0.548          0.079          0.275                       0.120            0.411            0.739           9/16
+             llm_qwen14b_4bit    0.643     0.356      0.887       0.773          0.336          0.275                       0.375            0.521            0.900           1/16
+              llm_qwen7b_4bit    0.559     0.377      0.859       0.763          0.447          0.275                       0.387            0.504            0.974           3/16
+                       repeat    0.273     0.232      0.579       0.582          0.112          0.275                       0.232            0.500            0.700           7/16
+
+[CẦN GIẢI THÍCH] fusion_labse_llm_qwen14b_4bit: MCC dev cao hơn test 0.34: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] fusion_labse_llm_qwen7b_4bit: MCC dev cao hơn test 0.31: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] halomi_blaser2_qe: MCC dev cao hơn test 0.41: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] halomi_comet_qe: tỉ lệ dự đoán dương (0.62) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] halomi_labse: MCC dev cao hơn test 0.33: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] halomi_laser: MCC dev cao hơn test 0.27: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] halomi_log_loss: MCC dev cao hơn test 0.32: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] halomi_sonar_cosine: tỉ lệ dự đoán dương (0.05) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] halomi_sonar_cosine: MCC dev cao hơn test 0.36: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] halomi_xnli: tỉ lệ dự đoán dương (0.60) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] halomi_xnli: 7/16 hướng có AUROC < 0,55: nêu nhóm hướng ít tài nguyên trong phần Analysis.
+[CẦN GIẢI THÍCH] labse: MCC dev cao hơn test 0.33: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] length: tỉ lệ dự đoán dương (0.08) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] length: MCC dev cao hơn test 0.52: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] length: 9/16 hướng có AUROC < 0,55: nêu nhóm hướng ít tài nguyên trong phần Analysis.
+[CẦN GIẢI THÍCH] llm_qwen14b_4bit: MCC dev cao hơn test 0.29: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] llm_qwen7b_4bit: tỉ lệ dự đoán dương (0.45) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] repeat: tỉ lệ dự đoán dương (0.11) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] repeat: 7/16 hướng có AUROC < 0,55: nêu nhóm hướng ít tài nguyên trong phần Analysis.
