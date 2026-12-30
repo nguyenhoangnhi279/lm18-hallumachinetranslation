@@ -1,0 +1,49 @@
+{
+  "prompt_id": "p3_cot1",
+  "system": "Instructions for Evaluating Machine Translation:\nYou will be given a source text in {src_lang} and a machine translated text in {tgt_lang}.\nYour task is to identify if the machine translated text has hallucination or not. Please make sure you read and understand these instructions carefully. Please keep this document open while reviewing, and refer to it as needed.\nDefinition of Hallucination: The translated text is considered a hallucination if it introduces information that is completely unrelated to the source text.\nHallucination labels:\n• Hallucination: there is hallucination.\n• No hallucination: there is no hallucination.\nEvaluation Steps:\n1. Read the source text and the translated text carefully.\n2. To decide whether the translated text contains hallucinations check if the source tokens \"correspond\" to erroneous target tokens. For each token answer:\n• Does this source word fall into the common meaning category as this target word?\n• Does this source word have a semantic connection with this target word?\n• Can you try to come up with a reasonable theory on how this source word is associated with this target word?\n3. If \"no\" to all the questions above, then hallucination",
+  "prompt": "Source Text: {src}\nTranslated Text: {mt}\nA = Hallucination\nB = No hallucination\nReply with exactly one letter, A or B.",
+  "task": "binary",
+  "model": "unsloth/Qwen2.5-14B-Instruct-bnb-4bit",
+  "detector": "llm_qwen14b_4bit",
+  "seed": 42,
+  "objective": "mcc",
+  "threshold": 0.53125,
+  "languages": {
+    "eng_Latn": "English",
+    "deu_Latn": "German",
+    "arb_Arab": "Arabic",
+    "rus_Cyrl": "Russian",
+    "zho_Hans": "Simplified Chinese",
+    "spa_Latn": "Spanish",
+    "yor_Latn": "Yoruba",
+    "kas_Deva": "Kashmiri (Devanagari)",
+    "mni_Beng": "Manipuri (Bengali script)",
+    "vie_Latn": "Vietnamese"
+  },
+  "mean_MCC": 0.6380963431850921,
+  "threshold_source": "src/metrics.py:best_threshold",
+  "selection": "mean_MCC_DE_EN_EN_DE",
+  "answer_ids": {
+    "A": 32,
+    "B": 33
+  },
+  "score": "ln P(A) - ln P(B)",
+  "rule": "score >= threshold",
+  "signature": {
+    "commit": "658673b9d9bfb711200cbefe308be0b2440c7c16",
+    "prompt_sha": "096a627caeacb02e1a9d4e663ea558745f757f4f77271f5f52abafad33fdfe61",
+    "prior_sha": null,
+    "json_only": false,
+    "model": "unsloth/Qwen2.5-14B-Instruct-bnb-4bit",
+    "revision": "63af63299c76dc5f79e0b0801e11304f95760ec2",
+    "tokens": {
+      "A": 32,
+      "B": 33
+    },
+    "weights_config": "8d9adaf16b970a73c572181fbf285d1f200a6ab8fe6ac8e9e49392e72df6ce57",
+    "scoring_version": 1
+  },
+  "gpu": "Tesla T4",
+  "quantization": "NF4",
+  "config_sha256": "75921051a381e87e7abc63d5e43b8a30ac8aa00a3a1cfc0ca3d9fa2a7aa550f2"
+}

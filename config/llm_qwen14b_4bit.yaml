@@ -1,0 +1,39 @@
+# HalOmi dev | mean_MCC = 0.6380963431850921 | pooled_MCC = 0.6430146557892417
+# llm_qwen14b_4bit_run.json: threshold = 0.53125 (score >= threshold)
+prompt_id: p3_cot1
+system: |-
+  Instructions for Evaluating Machine Translation:
+  You will be given a source text in {src_lang} and a machine translated text in {tgt_lang}.
+  Your task is to identify if the machine translated text has hallucination or not. Please make sure you read and understand these instructions carefully. Please keep this document open while reviewing, and refer to it as needed.
+  Definition of Hallucination: The translated text is considered a hallucination if it introduces information that is completely unrelated to the source text.
+  Hallucination labels:
+  • Hallucination: there is hallucination.
+  • No hallucination: there is no hallucination.
+  Evaluation Steps:
+  1. Read the source text and the translated text carefully.
+  2. To decide whether the translated text contains hallucinations check if the source tokens "correspond" to erroneous target tokens. For each token answer:
+  • Does this source word fall into the common meaning category as this target word?
+  • Does this source word have a semantic connection with this target word?
+  • Can you try to come up with a reasonable theory on how this source word is associated with this target word?
+  3. If "no" to all the questions above, then hallucination
+prompt: |-
+  Source Text: {src}
+  Translated Text: {mt}
+  A = Hallucination
+  B = No hallucination
+  Reply with exactly one letter, A or B.
+task: binary
+model: unsloth/Qwen2.5-14B-Instruct-bnb-4bit
+detector: llm_qwen14b_4bit
+languages:
+  eng_Latn: English
+  deu_Latn: German
+  arb_Arab: Arabic
+  rus_Cyrl: Russian
+  zho_Hans: Simplified Chinese
+  spa_Latn: Spanish
+  yor_Latn: Yoruba
+  kas_Deva: Kashmiri (Devanagari)
+  mni_Beng: Manipuri (Bengali script)
+  vie_Latn: Vietnamese
+seed: 42

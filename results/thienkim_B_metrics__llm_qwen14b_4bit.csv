@@ -1,0 +1,4 @@
+detector,loai,n,cao_hon,cao_hon_95CI,hoa,thap_hon,chenh_TB,chenh_95CI,bat_duoc,bao_nham
+llm_qwen14b_4bit,clause,50,1.0,"[1.00, 1.00]",0.0,0.0,17.9541,"[14.029, 22.180]",0.34,0.0
+llm_qwen14b_4bit,repeat,50,0.92,"[0.84, 0.98]",0.0,0.08,6.0003,"[4.504, 8.003]",0.02,0.0
+llm_qwen14b_4bit,swap,50,1.0,"[1.00, 1.00]",0.0,0.0,43.2288,"[40.802, 45.429]",0.94,0.0
