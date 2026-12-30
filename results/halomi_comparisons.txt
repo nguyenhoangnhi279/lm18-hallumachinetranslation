@@ -1,0 +1,10 @@
+== fusion_labse_llm_qwen7b_4bit labse
+MCC(fusion_labse_llm_qwen7b_4bit) - MCC(labse) = +0.019, 95% CI [-0.019, +0.056] -> CHƯA kết luận được ai hơn (khoảng chứa 0)
+== fusion_labse_llm_qwen14b_4bit labse
+MCC(fusion_labse_llm_qwen14b_4bit) - MCC(labse) = +0.032, 95% CI [-0.000, +0.065] -> CHƯA kết luận được ai hơn (khoảng chứa 0)
+== llm_qwen14b_4bit llm_qwen7b_4bit
+MCC(llm_qwen14b_4bit) - MCC(llm_qwen7b_4bit) = -0.021, 95% CI [-0.057, +0.017] -> CHƯA kết luận được ai hơn (khoảng chứa 0)
+== fusion_labse_llm_qwen14b_4bit llm_qwen14b_4bit
+MCC(fusion_labse_llm_qwen14b_4bit) - MCC(llm_qwen14b_4bit) = +0.120, 95% CI [+0.083, +0.154] -> khác biệt đáng tin (khoảng không chứa 0)
+== fusion_labse_llm_qwen7b_4bit llm_qwen7b_4bit
+MCC(fusion_labse_llm_qwen7b_4bit) - MCC(llm_qwen7b_4bit) = +0.085, 95% CI [+0.057, +0.114] -> khác biệt đáng tin (khoảng không chứa 0)
