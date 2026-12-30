@@ -88,6 +88,7 @@ token = UserSecretsClient().get_secret("GITHUB_TOKEN")
 | 6 | LLM Qwen2.5-14B (nhánh chạy so sánh kích thước mô hình): `06-qwen25-14b-4bit` (tải model), `07-qwen25-14b-halomi-dev` và `07.5-...-metrics` (10 prompt trên dev), `08-qwen25-14b-halomi-test` (test một lần), `09-qwen25-14b-thienkim-a`, `10-qwen25-14b-thienkim-b` | `results/llm_qwen14b_prompt_ranking.csv`, `config/llm_qwen14b_4bit_run.json` (prompt `p3_cot1`, ngưỡng 0,53125), `results/*__llm_qwen14b_4bit__*.csv` |
 | 7 | Kết hợp LaBSE và LLM (thí nghiệm khám phá): `python src/checks/fuse_detectors.py --a labse --b llm_qwen7b_4bit --date <yyyymmdd>` (và `llm_qwen14b_4bit`) | `results/*__fusion_labse_llm_*.csv` |
 | 8 | Tính bảng (mục 5) | bảng trong báo cáo |
+
 Quy tắc: prompt và ngưỡng chỉ chọn trên dev; test và Thiên kim chỉ để đo; mỗi máy dò chạy test một lần.
 
 ---
