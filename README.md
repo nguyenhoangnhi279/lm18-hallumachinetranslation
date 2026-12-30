@@ -80,12 +80,14 @@ token = UserSecretsClient().get_secret("GITHUB_TOKEN")
 
 | Bước | Việc | Ra |
 |---|---|---|
-| 1 | `notebooks/00_setup`, `01_halomi_stats`: đọc HalOmi, thống kê, chia dev/test | `label/ids_halomi_*.txt` |
+| 1 | `01_halomi_stats`: đọc HalOmi, thống kê, chia dev/test | `label/ids_halomi_*.txt` |
 | 2 | Máy dò truyền thống (length, repeat, LaBSE, các điểm có sẵn của HalOmi) trên dev rồi test | `results/halomi_{dev,test}__*.csv`, `config/detectors_traditional.yaml` |
-| 3 | LLM trên dev: `02-qwen25-7b-4bit`, `03-qwen25-7b-halomi-dev`, `04-qwen25-7b-withmultipleprompt` (10 prompt, chọn theo MCC trung bình hai hướng dev) | `results/prompt_ranking.csv`, `config/llm_qwen7b_4bit_run.json` (prompt `p3_none`, ngưỡng 5,3125) |
+| 3 | LLM trên dev: `02-qwen25-7b-4bit`, `03-qwen25-7b-halomi-dev`, `04-qwen25-7b-withmultipleprompt` (10 prompt, chọn theo MCC trung bình hai hướng dev) | `results/llm_qwen7b_prompt_ranking.csv`, `config/llm_qwen7b_4bit_run.json` (prompt `p3_none`, ngưỡng 5,3125) |
 | 4 | Khóa cấu hình, chạy HalOmi test **đúng một lần** (notebook 04) | `results/halomi_test__llm_*.csv` |
 | 5 | Thiên kim A và B: `05-qwen25-7b-thienkim-a`; máy dò truyền thống chạy cùng ngưỡng đã khóa | `results/thienkim_{A,B}__*.csv` |
-| 6 | Tính bảng (mục 5) | bảng trong báo cáo |
+| 6 | LLM Qwen2.5-14B (nhánh chạy so sánh kích thước mô hình): `06-qwen25-14b-4bit` (tải model), `07-qwen25-14b-halomi-dev` và `07.5-...-metrics` (10 prompt trên dev), `08-qwen25-14b-halomi-test` (test một lần), `09-qwen25-14b-thienkim-a`, `10-qwen25-14b-thienkim-b` | `results/llm_qwen14b_prompt_ranking.csv`, `config/llm_qwen14b_4bit_run.json` (prompt `p3_cot1`, ngưỡng 0,53125), `results/*__llm_qwen14b_4bit__*.csv` |
+| 7 | Kết hợp LaBSE và LLM (thí nghiệm khám phá): `python src/checks/fuse_detectors.py --a labse --b llm_qwen7b_4bit --date <yyyymmdd>` (và `llm_qwen14b_4bit`) | `results/*__fusion_labse_llm_*.csv` |
+| 8 | Tính bảng (mục 5) | bảng trong báo cáo |
 
 Quy tắc: prompt và ngưỡng chỉ chọn trên dev; test và Thiên kim chỉ để đo; mỗi máy dò chạy test một lần.
 
