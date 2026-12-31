@@ -150,11 +150,11 @@ Chỉ cần các file điểm trong `results/`, không cần GPU. Riêng bảng 
 ```bash
 IDS="--ids-dev label/ids_halomi_dev.txt --ids-test label/ids_halomi_test.txt"
 
-# Bảng HalOmi test (MCC, CI, F1, AUROC, ms/cặp) -> results/summary_halomi_test.csv
+# Bảng HalOmi test (MCC, CI, F1, AUROC, ms/cặp) -> results/halomi_table_mcc.csv
 python src/checks/make_halomi_table.py $IDS --n-boot 1000
 
-# Bản chọn ngưỡng theo F1 -> results/summary_halomi_test_f1.csv
-python src/checks/make_halomi_table.py $IDS --n-boot 1000 --objective f1 --out results/summary_halomi_test_f1.csv
+# Bản chọn ngưỡng theo F1 -> results/halomi_table_f1.csv
+python src/checks/make_halomi_table.py $IDS --n-boot 1000 --objective f1 --out results/halomi_table_f1.csv
 
 # So ghép cặp hai máy dò, in ở dòng cuối (results/halomi_comparisons.txt)
 python src/checks/make_halomi_table.py $IDS --n-boot 1000 --compare fusion_labse_llm_qwen14b_4bit labse

@@ -7,7 +7,7 @@
 Với mỗi máy dò có cả file `halomi_dev__<tên>__<ngày>.csv` và `halomi_test__<tên>__<ngày>.csv` (lấy file mới nhất):
 chọn ngưỡng trên DEV (MCC hoặc F1), đo TEST đúng một lần, kèm khoảng tin cậy 95% (bootstrap theo `group`),
 MCC trung bình theo hướng dịch, F1, macro-F1, PR-AUC, AUROC và thời gian trung vị mỗi cặp.
-Ghi kết quả ra results/summary_halomi_test.csv và in bảng Markdown để dán vào báo cáo.
+Ghi kết quả ra results/halomi_table_mcc.csv và in bảng Markdown để dán vào báo cáo.
 """
 import argparse
 import re
@@ -80,7 +80,7 @@ def main():
                      "ms_per_pair": None if np.isnan(tm) else round(float(tm), 3)})
         runs[det] = (test, thr)
     table = pd.DataFrame(rows).sort_values("test_MCC", ascending=False).reset_index(drop=True)
-    out = Path(a.out or Path(a.results_dir) / "summary_halomi_test.csv")
+    out = Path(a.out or Path(a.results_dir) / "halomi_table_mcc.csv")
     table.to_csv(out, index=False)
     try:
         text = table.to_markdown(index=False)
