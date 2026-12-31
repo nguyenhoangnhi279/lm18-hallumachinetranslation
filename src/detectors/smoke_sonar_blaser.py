@@ -20,8 +20,8 @@ SAMPLE_PAIRS = [
     (
         "zho_Hans",
         "vie_Latn",
-        "径一寸、下径六分。",
-        "Đường kính trên một tấc, đường kính dưới sáu phân.",
+        "今天天气很好。",
+        "Hôm nay thời tiết rất đẹp.",
     ),
 ]
 

@@ -3,7 +3,7 @@
 Trước khi đẩy lên repo, chạy: `python src/check_csv.py <file> --ids label/ids_<dataset>.txt`.
 
 ## Quy tắc
-- Một file = **một deteector trên một tập dữ liệu**; một dòng = một cặp (nguồn, bản dịch).
+- Một file = **một detector trên một tập dữ liệu**; một dòng = một cặp (nguồn, bản dịch).
 - CSV UTF-8, có dòng tiêu đề. **Không ghi văn bản nguồn/bản dịch** vào file này (văn bản nằm ở bảng meta, nối bằng `id`).
 - Mọi detector dùng **cùng danh sách ID** (`label/ids_halomi_dev.txt`, `ids_halomi_test.txt`).
 - Tên file: `results/<dataset>__<detector>__<yyyymmdd>.csv`, ví dụ `results/halomi_dev__length__20261210.csv`.

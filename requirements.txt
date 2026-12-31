@@ -2,3 +2,5 @@ pandas
 numpy
 scikit-learn
 sentence-transformers
+pyyaml
+openpyxl

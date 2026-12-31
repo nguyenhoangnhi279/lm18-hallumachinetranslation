@@ -1,7 +1,7 @@
 """Kiểm tra bộ B (hallucination tổng hợp) theo đúng cách build_bo_B.py tạo ra nó.
 
-Bộ B: mỗi CẶP GỐC là một dòng chữ Hán và dòng Việt tương ứng trong BẢN THAM CHIẾU của sách (bản người dịch), không phải
-bản dịch máy. Ba kiểu bản hỏng, tạo bằng quy tắc:
+Bộ B: mỗi CẶP GỐC là một dòng chữ Hán và dòng Việt tương ứng trong BẢN THAM CHIẾU (do LLM dịch),
+không lấy từ bản dịch của bộ A. Ba kiểu bản hỏng, tạo bằng quy tắc:
   swap    giữ bản Việt, thay NGUỒN bằng dòng chữ Hán của trang khác (nguồn không còn khớp bản Việt)
   clause  giữ nguồn, thay một mệnh đề giữa bản Việt bằng mệnh đề của trang khác
   repeat  giữ nguồn, chèn lặp một cụm 4-7 từ của bản Việt thêm 4-10 lần

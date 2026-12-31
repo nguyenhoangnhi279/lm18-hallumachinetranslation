@@ -21,4 +21,4 @@ Chạy từ thư mục gốc repo, theo thứ tự. Dữ liệu sách nằm ngo�
 | B2 | `python src/thienkim/build_bo_B.py bien-the --pages D:/lm18_data/thienkim_moi/pages.jsonl --out <thư mục> --giu label/setB_goc_dat.txt` | `meta_thienkim_B.csv` (200 dòng), `ids_thienkim_B.txt`, `setB_variants.csv` |
 | Chấm B | `python src/checks/eval_bo_B.py --results "results/thienkim_B__*.csv" --ids label/ids_thienkim_B.txt --out results/summary_thienkim_B.csv` | Bảng so bản hỏng với cặp gốc |
 
-Bộ A chỉ dùng bản dịch cải tiến (Qwen2.5-3B-Instruct nháp + Qwen2.5-7B-Instruct 4-bit hiệu đính); ID dạng `tkA_p069_s04_dich_impr3`, group `tk_p069`, theo `docs/csv.md`. ID bộ B dạng `tkB_p012_s05_dich_swap`. Cách gán nhãn: `label/huong_dan_ra_bo_A.md`.
+Bộ A chỉ dùng bản dịch cải tiến (Qwen2.5-3B-Instruct dịch, Qwen2.5-7B-Instruct 4-bit viết lại các đoạn còn sót chữ Hán: 21/1.975 đoạn); ID dạng `tkA_p069_s04_dich_impr3`, group `tk_p069`, theo `docs/csv.md`. ID bộ B dạng `tkB_p012_s05_dich_swap`. Cách gán nhãn: `label/huong_dan_ra_bo_A.md`.

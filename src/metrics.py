@@ -1,6 +1,6 @@
 """Đánh giá máy dò hallucination (vai Đánh giá và viết).
 
-Đọc file CSV điểm theo chuẩn của nhóm (xem CSV_STANDARD.md), chọn ngưỡng trên dev,
+Đọc file CSV điểm theo chuẩn của nhóm (xem docs/csv.md), chọn ngưỡng trên dev,
 đo trên test đúng một lần, tính khoảng tin cậy bootstrap theo nhóm nguồn (`group`),
 và so hai máy dò bằng bootstrap ghép cặp.
 

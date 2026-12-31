@@ -2,7 +2,7 @@
 
 Đồ án cuối kỳ môn NLP (đề tài LM18). Nhóm so sánh các "máy dò" hallucination trong dịch máy (độ dài, đếm lặp, embedding, LLM làm giám khảo) trên bộ **HalOmi**, rồi thử trên bản dịch Trung→Việt của sách y học cổ truyền *Thiên kim yếu phương* do nhóm xây dựng (bộ **Thiên kim**).
 
-Chỉ chạy suy luận (inference), **không train** (0 lần train). Mọi thí nghiệm chạy trên Kaggle (GPU T4); chưa kiểm tra trên Colab.
+Chỉ chạy suy luận (inference), **không train** (0 lần train). Thí nghiệm chạy trên Kaggle (GPU T4); chưa kiểm tra trên Colab. Riêng `length`, `repeat` và LaBSE trên bộ B chạy trên CPU máy cá nhân, nên không dùng `time_ms` của các file đó để so tốc độ.
 
 - **Tài liệu tham khảo chính**
   - Benkirane et al., 2024: https://aclanthology.org/2024.findings-emnlp.564.pdf
@@ -22,7 +22,8 @@ Chỉ chạy suy luận (inference), **không train** (0 lần train). Mọi th�
 ├── config/              # ngưỡng và prompt đã khóa trên dev, seed
 │   ├── detectors_traditional.yaml   # length, repeat, LaBSE
 │   ├── llm_qwen7b_4bit.yaml, llm_qwen7b_prompts.yaml
-│   └── llm_qwen7b_4bit_run.json     # prompt p3_none, ngưỡng, commit, checkpoint
+│   ├── llm_qwen7b_4bit_run.json     # prompt p3_none, ngưỡng, commit, checkpoint
+│   └── llm_qwen14b_4bit.yaml, llm_qwen14b_4bit_run.json   # prompt p3_cot1
 ├── docs/csv.md          # chuẩn file kết quả (CSV)
 ├── label/               # danh sách ID, nhãn bộ A, danh sách bộ B, hướng dẫn gán nhãn (không có chữ sách)
 ├── notebooks/           # chạy trên Kaggle, đánh số theo thứ tự (mục 4)
@@ -30,13 +31,13 @@ Chỉ chạy suy luận (inference), **không train** (0 lần train). Mọi th�
 └── src/
     ├── build_halomi.py, data_halomi.py   # dựng ID, nhãn, chia dev/test HalOmi
     ├── metrics.py                        # MCC, F1, PR-AUC, AUROC, chọn ngưỡng, bootstrap
-    ├── check_csv.py, utils.py
+    ├── check_csv.py                      # kiểm chuẩn CSV
     ├── detectors/                        # length.py, repeat.py, embedding.py
     ├── thienkim/                         # dựng bộ Thiên kim A và B (README riêng)
     └── checks/                           # kiểm tra dữ liệu/kết quả và chấm điểm (mục 5)
 ```
 
-LLM (Qwen2.5-7B-Instruct, 4-bit) nằm trong notebook `02`–`05`, không có `llm.py` riêng. Thư mục `data/` không được commit.
+LLM nằm trong notebook, không có `llm.py` riêng: Qwen2.5-7B-Instruct 4-bit ở `02`–`05.5`, Qwen2.5-14B-Instruct 4-bit ở `06`–`10`. Thư mục `data/` không được commit.
 
 ---
 
@@ -71,8 +72,15 @@ token = UserSecretsClient().get_secret("GITHUB_TOKEN")
 
 **Thiên kim** (zh→vi). Dữ liệu từ sách *Thiên kim yếu phương (bạch thoại tinh giải)*, NXB Khoa học Kỹ thuật Thiên Tân. **Văn bản sách không đưa lên GitHub** (bản quyền); repo chỉ có ID, nhãn, điểm và mã nguồn. Cách dựng: `src/thienkim/README.md`.
 
-- **Bộ A**: 1.975 đoạn do Qwen2.5-3B nháp và Qwen2.5-7B hiệu đính (ID đuôi `_impr3`). 80 đoạn được gán nhãn: 18 tầng S1 (bị cờ lặp/dài bất thường), 42 tầng S2 (ngẫu nhiên), 20 tầng S3 (do LLM nghi bịa). **Chỉ dùng S2 để ước lượng**, S1 và S3 được chọn có chủ ý. Nhãn do hai LLM gán (κ giữa hai model 0,856), một thành viên quyết các ca lệch; xem `label/huong_dan_ra_bo_A.md`.
-- **Bộ B**: 50 cặp gốc (dòng Hán và dòng Việt trong bản tham chiếu của sách) và 150 bản hỏng tạo bằng quy tắc (`swap`, `clause`, `repeat`), tổng 200 dòng. Là dữ liệu nhân tạo, không so số tuyệt đối với HalOmi hay bộ A.
+- **Bộ A**: 1.975 đoạn do Qwen2.5-3B-Instruct dịch, Qwen2.5-7B-Instruct 4-bit chỉ viết lại 21 đoạn còn sót chữ Hán (ID đuôi `_impr3`). 80 đoạn được gán nhãn: 18 tầng S1 (bị cờ lặp/dài bất thường), 42 tầng S2 (ngẫu nhiên), 20 tầng S3 (do LLM nghi bịa). **Chỉ dùng S2 để ước lượng**, S1 và S3 được chọn có chủ ý. Nhãn do hai LLM gán (κ giữa hai model 0,856), một thành viên quyết 7 ca (5 ca hai model lệch nhãn, 2 ca ranh giới); xem `label/huong_dan_ra_bo_A.md`.
+- **Bộ B**: 50 cặp gốc (dòng Hán của sách và dòng Việt cùng vị trí trong bản tham chiếu do LLM dịch) và 150 bản hỏng tạo bằng quy tắc (`swap`, `clause`, `repeat`), tổng 200 dòng. Là dữ liệu nhân tạo, không so số tuyệt đối với HalOmi hay bộ A.
+
+Dữ liệu có chữ sách nằm trong gói riêng `lm18_thienkim_AB_3112.zip` (thay cho gói 22/12 và 28/12), không nằm trong repo. Giải nén ra ngoài repo sẽ có:
+
+- `bo_A/`: `meta_thienkim_A.csv` (có nhãn), `ids_thienkim_A.txt`, `setA_labels.csv`, `sample_key.csv` (tầng S1/S2/S3), `review_sheet_chot.xlsx`
+- `bo_B/`: `meta_thienkim_B.csv`, `ids_thienkim_B.txt`, `setB_variants.csv`, `bo_B_chi_tiet.csv`, `LUAT_LOAI.md`
+
+Trên Kaggle, upload gói này làm Dataset private. Notebook `05`, `05.5`, `09`, `10` tự tìm file cần dùng.
 
 ---
 
@@ -80,16 +88,41 @@ token = UserSecretsClient().get_secret("GITHUB_TOKEN")
 
 | Bước | Việc | Ra |
 |---|---|---|
-| 1 | `01_halomi_stats`: đọc HalOmi, thống kê, chia dev/test | `label/ids_halomi_*.txt` |
-| 2 | Máy dò truyền thống (length, repeat, LaBSE, các điểm có sẵn của HalOmi) trên dev rồi test | `results/halomi_{dev,test}__*.csv`, `config/detectors_traditional.yaml` |
+| 1 | `src/build_halomi.py` tạo ID, nhãn, chia dev/test; `01_halomi_stats` in bảng thống kê | `label/ids_halomi_*.txt` |
+| 2 | Máy dò truyền thống (length, repeat, LaBSE) và các điểm có sẵn của HalOmi, trên dev rồi test: lệnh ở mục 4.1 | `results/halomi_{dev,test}__*.csv`, `config/detectors_traditional.yaml` |
 | 3 | LLM trên dev: `02-qwen25-7b-4bit`, `03-qwen25-7b-halomi-dev`, `04-qwen25-7b-withmultipleprompt` (10 prompt, chọn theo MCC trung bình hai hướng dev) | `results/llm_qwen7b_prompt_ranking.csv`, `config/llm_qwen7b_4bit_run.json` (prompt `p3_none`, ngưỡng 5,3125) |
 | 4 | Khóa cấu hình, chạy HalOmi test **đúng một lần** (notebook 04) | `results/halomi_test__llm_*.csv` |
-| 5 | Thiên kim A và B: `05-qwen25-7b-thienkim-a`; máy dò truyền thống chạy cùng ngưỡng đã khóa | `results/thienkim_{A,B}__*.csv` |
+| 5 | Thiên kim: `05-qwen25-7b-thienkim-a` cho bộ A, `05.5-qwen25-7b-thienkim-b` cho bộ B; máy dò truyền thống chạy cùng ngưỡng đã khóa (mục 4.1) | `results/thienkim_{A,B}__*.csv` |
 | 6 | LLM Qwen2.5-14B (nhánh chạy so sánh kích thước mô hình): `06-qwen25-14b-4bit` (tải model), `07-qwen25-14b-halomi-dev` và `07.5-...-metrics` (10 prompt trên dev), `08-qwen25-14b-halomi-test` (test một lần), `09-qwen25-14b-thienkim-a`, `10-qwen25-14b-thienkim-b` | `results/llm_qwen14b_prompt_ranking.csv`, `config/llm_qwen14b_4bit_run.json` (prompt `p3_cot1`, ngưỡng 0,53125), `results/*__llm_qwen14b_4bit__*.csv` |
 | 7 | Kết hợp LaBSE và LLM (thí nghiệm khám phá): `python src/checks/fuse_detectors.py --a labse --b llm_qwen7b_4bit --date <yyyymmdd>` (và `llm_qwen14b_4bit`) | `results/*__fusion_labse_llm_*.csv` |
 | 8 | Tính bảng (mục 5) | bảng trong báo cáo |
 
 Quy tắc: prompt và ngưỡng chỉ chọn trên dev; test và Thiên kim chỉ để đo; mỗi máy dò chạy test một lần.
+
+### 4.1. Lệnh chạy máy dò truyền thống
+
+Chạy từ thư mục gốc repo (bash). `TSV` là file HalOmi, `DATA` là thư mục giải nén gói Thiên kim, thay bằng đường dẫn thật. Kết quả ghi vào `rerun/` (không commit) để không lẫn với `results/`.
+
+```bash
+TSV=/kaggle/input/lm18-data/halomi_full.tsv
+DATA=/kaggle/input/lm18-thienkim
+
+# các điểm có sẵn của HalOmi: BLASER-2 QE, COMET-QE, SONAR, LASER, XNLI, ...
+python src/checks/check_pipeline.py baseline --tsv $TSV --out-dir rerun
+
+# ngưỡng đã khóa trên dev, lấy từ config/detectors_traditional.yaml
+for run in "length 2.08955223880597" "repeat 1.0" "embedding 0.6147184371948242"; do
+  set -- $run
+  for s in dev test; do
+    python src/detectors/$1.py --tsv $TSV --dataset halomi_$s --ids label/ids_halomi_$s.txt --threshold $2 --out-dir rerun
+  done
+  for s in A B; do
+    python src/detectors/$1.py --meta $DATA/bo_$s/meta_thienkim_$s.csv --dataset thienkim_$s --ids label/ids_thienkim_$s.txt --threshold $2 --out-dir rerun
+  done
+done
+```
+
+Bỏ `--threshold` khi chạy trên dev thì script tự chọn lại ngưỡng theo MCC và in ra. `embedding.py` là LaBSE, nên chạy trên GPU.
 
 ---
 
@@ -110,13 +143,43 @@ Chạy từ thư mục gốc repo.
 | `eval_bo_B.py` | Tỉ lệ bắt được/báo nhầm ở ngưỡng đã khóa; ghi `results/summary_thienkim_B.csv` |
 | `setB_tools.py` | Kiểm cấu trúc bộ B (4 biến thể mỗi gốc, ID, tham số, luật từng kiểu); cần `--meta-b` (có chữ sách) để kiểm văn bản |
 
-Ví dụ:
+### Tính lại các bảng của báo cáo
+
+Chỉ cần các file điểm trong `results/`, không cần GPU. Riêng bảng bộ A cần thêm gói dữ liệu (`DATA` như mục 4.1).
 
 ```bash
-python src/checks/check_detector.py --results results/halomi_test__labse__20261217.csv --ids label/ids_halomi_test.txt
-python src/checks/make_halomi_table.py --results-dir results --ids-dev label/ids_halomi_dev.txt \
-    --ids-test label/ids_halomi_test.txt --objective mcc --compare llm_qwen7b_4bit labse
+IDS="--ids-dev label/ids_halomi_dev.txt --ids-test label/ids_halomi_test.txt"
+
+# Bảng HalOmi test (MCC, CI, F1, AUROC, ms/cặp) -> results/halomi_table_mcc.csv
+python src/checks/make_halomi_table.py $IDS --n-boot 1000
+
+# Bản chọn ngưỡng theo F1 -> results/halomi_table_f1.csv
+python src/checks/make_halomi_table.py $IDS --n-boot 1000 --objective f1 --out results/halomi_table_f1.csv
+
+# So ghép cặp hai máy dò, in ở dòng cuối (results/halomi_comparisons.txt)
+python src/checks/make_halomi_table.py $IDS --n-boot 1000 --compare fusion_labse_llm_qwen14b_4bit labse
+
+# Bảng bộ B, AUROC theo kiểu lỗi (results/setB_table.txt)
 python src/checks/eval_setB.py --variants label/setB_variants.csv --results results/thienkim_B__*.csv
+
+# Bộ B, tỉ lệ bắt được và báo nhầm ở ngưỡng đã khóa -> results/summary_thienkim_B.csv
+python src/checks/eval_bo_B.py --ids label/ids_thienkim_B.txt --results "results/thienkim_B__*.csv" --out results/summary_thienkim_B.csv
+
+# Bảng bộ A theo tầng (results/thienkim_A_table.txt), báo cáo dùng dòng S2
+python src/checks/eval_thienkim.py --meta $DATA/bo_A/meta_thienkim_A.csv --key $DATA/bo_A/sample_key.csv --key-tier-col stratum \
+    --severity label/setA_labels.csv --results results/thienkim_A__*.csv
+```
+
+Phải để `--n-boot 1000`, mặc định 500 cho khoảng tin cậy lệch ở số lẻ thứ ba. `ms/cặp` trong bảng là trung vị.
+
+### Kiểm file kết quả và ngưỡng
+
+```bash
+python src/checks/check_detector.py --results results/halomi_test__labse__20261217.csv --ids label/ids_halomi_test.txt \
+    --dev-results results/halomi_dev__labse__20261213.csv
+python src/checks/check_thresholds.py --config config/detectors_traditional.yaml $IDS
+python src/checks/setB_tools.py check --variants label/setB_variants.csv --ids label/ids_thienkim_B.txt \
+    --goc label/setB_goc_dat.txt --meta-b $DATA/bo_B/meta_thienkim_B.csv
 ```
 
 ---
