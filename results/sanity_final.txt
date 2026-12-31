@@ -16,20 +16,24 @@ fusion_labse_llm_qwen14b_4bit    0.818     0.476      0.937       0.841         
 
 [CẦN GIẢI THÍCH] fusion_labse_llm_qwen14b_4bit: MCC dev cao hơn test 0.34: giải thích bằng dev chỉ có hai hướng deu<->eng.
 [CẦN GIẢI THÍCH] fusion_labse_llm_qwen7b_4bit: MCC dev cao hơn test 0.31: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] halomi_blaser2_qe: MCC chọn ngưỡng trên test cao hơn 0.05 so với ngưỡng dev: ngưỡng dev chưa tối ưu cho test (chỉ để chẩn đoán, đừng đổi ngưỡng).
 [CẦN GIẢI THÍCH] halomi_blaser2_qe: MCC dev cao hơn test 0.41: giải thích bằng dev chỉ có hai hướng deu<->eng.
-[CẦN GIẢI THÍCH] halomi_comet_qe: tỉ lệ dự đoán dương (0.62) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] halomi_comet_qe: tỉ lệ dự đoán dương (0.62) khác tỉ lệ dương thật (0.27); đây chỉ là mô tả, chưa phải kết luận về ngưỡng (xem cột oracle_test_MCC).
 [CẦN GIẢI THÍCH] halomi_labse: MCC dev cao hơn test 0.33: giải thích bằng dev chỉ có hai hướng deu<->eng.
 [CẦN GIẢI THÍCH] halomi_laser: MCC dev cao hơn test 0.27: giải thích bằng dev chỉ có hai hướng deu<->eng.
+[CẦN GIẢI THÍCH] halomi_log_loss: MCC chọn ngưỡng trên test cao hơn 0.07 so với ngưỡng dev: ngưỡng dev chưa tối ưu cho test (chỉ để chẩn đoán, đừng đổi ngưỡng).
 [CẦN GIẢI THÍCH] halomi_log_loss: MCC dev cao hơn test 0.32: giải thích bằng dev chỉ có hai hướng deu<->eng.
-[CẦN GIẢI THÍCH] halomi_sonar_cosine: tỉ lệ dự đoán dương (0.05) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] halomi_sonar_cosine: tỉ lệ dự đoán dương (0.05) khác tỉ lệ dương thật (0.27); đây chỉ là mô tả, chưa phải kết luận về ngưỡng (xem cột oracle_test_MCC).
+[CẦN GIẢI THÍCH] halomi_sonar_cosine: MCC chọn ngưỡng trên test cao hơn 0.08 so với ngưỡng dev: ngưỡng dev chưa tối ưu cho test (chỉ để chẩn đoán, đừng đổi ngưỡng).
 [CẦN GIẢI THÍCH] halomi_sonar_cosine: MCC dev cao hơn test 0.36: giải thích bằng dev chỉ có hai hướng deu<->eng.
-[CẦN GIẢI THÍCH] halomi_xnli: tỉ lệ dự đoán dương (0.60) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] halomi_xnli: tỉ lệ dự đoán dương (0.60) khác tỉ lệ dương thật (0.27); đây chỉ là mô tả, chưa phải kết luận về ngưỡng (xem cột oracle_test_MCC).
 [CẦN GIẢI THÍCH] halomi_xnli: 7/16 hướng có AUROC < 0,55: nêu nhóm hướng ít tài nguyên trong phần Analysis.
 [CẦN GIẢI THÍCH] labse: MCC dev cao hơn test 0.33: giải thích bằng dev chỉ có hai hướng deu<->eng.
-[CẦN GIẢI THÍCH] length: tỉ lệ dự đoán dương (0.08) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] length: tỉ lệ dự đoán dương (0.08) khác tỉ lệ dương thật (0.27); đây chỉ là mô tả, chưa phải kết luận về ngưỡng (xem cột oracle_test_MCC).
+[CẦN GIẢI THÍCH] length: MCC chọn ngưỡng trên test cao hơn 0.07 so với ngưỡng dev: ngưỡng dev chưa tối ưu cho test (chỉ để chẩn đoán, đừng đổi ngưỡng).
 [CẦN GIẢI THÍCH] length: MCC dev cao hơn test 0.52: giải thích bằng dev chỉ có hai hướng deu<->eng.
 [CẦN GIẢI THÍCH] length: 9/16 hướng có AUROC < 0,55: nêu nhóm hướng ít tài nguyên trong phần Analysis.
 [CẦN GIẢI THÍCH] llm_qwen14b_4bit: MCC dev cao hơn test 0.29: giải thích bằng dev chỉ có hai hướng deu<->eng.
-[CẦN GIẢI THÍCH] llm_qwen7b_4bit: tỉ lệ dự đoán dương (0.45) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
-[CẦN GIẢI THÍCH] repeat: tỉ lệ dự đoán dương (0.11) lệch xa tỉ lệ dương thật (0.27): ngưỡng dev không chuyển sang test.
+[CẦN GIẢI THÍCH] llm_qwen7b_4bit: tỉ lệ dự đoán dương (0.45) khác tỉ lệ dương thật (0.27); đây chỉ là mô tả, chưa phải kết luận về ngưỡng (xem cột oracle_test_MCC).
+[CẦN GIẢI THÍCH] repeat: tỉ lệ dự đoán dương (0.11) khác tỉ lệ dương thật (0.27); đây chỉ là mô tả, chưa phải kết luận về ngưỡng (xem cột oracle_test_MCC).
 [CẦN GIẢI THÍCH] repeat: 7/16 hướng có AUROC < 0,55: nêu nhóm hướng ít tài nguyên trong phần Analysis.
