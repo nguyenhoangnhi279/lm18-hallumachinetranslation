@@ -10,7 +10,6 @@ Bộ tách token xử lý được cả ngôn ngữ có khoảng trắng lẫn c
 
 Ví dụ chạy trên HalOmi dev:
     python src/detectors/repeat.py --tsv ../lm18_data/halomi/data/halomi_full.tsv --ids label/ids_halomi_dev.txt
-Code commit này được review bởi human.
 """
 import argparse
 import re

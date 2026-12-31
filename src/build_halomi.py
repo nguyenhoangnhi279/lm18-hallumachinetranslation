@@ -4,7 +4,7 @@ Chạy một lần (trên Kaggle hoặc máy), kết quả cố định cho cả
     python src/build_halomi.py --tsv /kaggle/input/lm18-data/halomi_full.tsv --out label
 
 Tạo:
-    label/meta_halomi_dev.csv, label/meta_halomi_test.csv   (bảng meta, xem CSV_STANDARD.md mục 7)
+    label/meta_halomi_dev.csv, label/meta_halomi_test.csv   (bảng meta, xem docs/csv.md)
     label/ids_halomi_dev.txt,  label/ids_halomi_test.txt    (danh sách ID chuẩn)
 """
 import argparse
