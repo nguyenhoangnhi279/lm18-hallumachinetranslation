@@ -5,7 +5,7 @@
 Với mỗi máy dò có đủ file dev và test của HalOmi, in:
 - MCC dev và MCC test (chênh lệch lớn là bình thường vì dev chỉ có hai hướng deu<->eng, nhưng phải giải thích trong bài).
 - AUROC dev và test: nếu AUROC test cao mà MCC test thấp thì ngưỡng dev không hợp với test.
-- Tỉ lệ dự đoán dương trên test so với tỉ lệ dương thật (lệch xa nghĩa là ngưỡng dev không chuyển sang test được).
+- Tỉ lệ dự đoán dương trên test so với tỉ lệ dương thật (chỉ mô tả; việc ngưỡng dev có chuyển sang test được hay không xem MCC chọn ngưỡng trên test).
 - MCC test nếu chọn ngưỡng tối ưu trên test: CHỈ để CHẨN ĐOÁN, không đưa vào bảng chính (đó là gian lận ngưỡng).
 - AUROC theo từng hướng: nhỏ nhất, lớn nhất, và số hướng có AUROC < 0,55 (gần ngẫu nhiên).
 Cuối cùng in các cảnh báo cần giải thích trong báo cáo.
@@ -65,9 +65,9 @@ def main():
         if auroc(test) < 0.5:
             warns.append(f"{det}: AUROC test < 0,5: điểm có thể bị đảo dấu (điểm cao phải là đáng ngờ).")
         if abs(pred_rate - prev) > 0.15:
-            warns.append(f"{det}: tỉ lệ dự đoán dương ({pred_rate:.2f}) lệch xa tỉ lệ dương thật ({prev:.2f}): ngưỡng dev không chuyển sang test.")
-        if oracle - r["MCC"] > 0.10:
-            warns.append(f"{det}: MCC chọn ngưỡng trên test cao hơn {oracle - r['MCC']:.2f} so với ngưỡng dev: nói rõ trong bài rằng ngưỡng dev không tối ưu cho test (đừng đổi ngưỡng).")
+            warns.append(f"{det}: tỉ lệ dự đoán dương ({pred_rate:.2f}) khác tỉ lệ dương thật ({prev:.2f}); đây chỉ là mô tả, chưa phải kết luận về ngưỡng (xem cột oracle_test_MCC).")
+        if oracle - r["MCC"] > 0.05:
+            warns.append(f"{det}: MCC chọn ngưỡng trên test cao hơn {oracle - r['MCC']:.2f} so với ngưỡng dev: ngưỡng dev chưa tối ưu cho test (chỉ để chẩn đoán, đừng đổi ngưỡng).")
         if dev_mcc - r["MCC"] > 0.25:
             warns.append(f"{det}: MCC dev cao hơn test {dev_mcc - r['MCC']:.2f}: giải thích bằng dev chỉ có hai hướng deu<->eng.")
         if weak >= max(3, len(per) // 3):

@@ -1,3 +1,4 @@
+# Tất cả phép so sánh dùng ngưỡng chọn trên dev theo MCC (--objective mcc), bootstrap ghép cặp 1000 lần theo nhóm nguồn.
 == fusion_labse_llm_qwen7b_4bit labse
 MCC(fusion_labse_llm_qwen7b_4bit) - MCC(labse) = +0.019, 95% CI [-0.019, +0.056] -> CHƯA kết luận được ai hơn (khoảng chứa 0)
 == fusion_labse_llm_qwen14b_4bit labse
