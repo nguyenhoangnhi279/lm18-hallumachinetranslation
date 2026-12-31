@@ -195,3 +195,6 @@ bo_B_chi_tiet.csv
 orig_batches/
 pick_batches/
 .venv/
+
+# Kết quả chạy lại để đối chiếu
+rerun/
