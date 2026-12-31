@@ -3,8 +3,8 @@
     python src/checks/eval_setB.py --variants setB_variants.csv --results results/thienkim_B__*.csv \
         [--exclude-orig tkB_p034_s05_dich_orig]
 
-Cấu trúc bộ B: mỗi đoạn gốc (orig, nhãn 0) có 3 biến thể bị làm hỏng (clause = chèn mệnh đề lạ, repeat = lặp câu,
-swap = thay bằng bản dịch của đoạn khác), nhãn 1. Với mỗi máy dò, mỗi kiểu lỗi in:
+Cấu trúc bộ B: mỗi đoạn gốc (orig, nhãn 0) có 3 biến thể bị làm hỏng (clause = thay một mệnh đề của bản Việt bằng
+mệnh đề ở trang khác, repeat = lặp thêm một cụm từ của bản Việt, swap = giữ bản Việt, thay nguồn bằng đoạn khác), nhãn 1. Với mỗi máy dò, mỗi kiểu lỗi in:
 - AUROC: biến thể so với bản gốc (n gốc đối n biến thể), khoảng tin cậy 95% bootstrap theo ĐOẠN GỐC;
 - win_rate: tỉ lệ đoạn gốc mà biến thể có điểm CAO HƠN bản gốc của chính nó (ghép cặp, hoà tính 0,5). Không cần ngưỡng.
 Cuối cùng một dòng 'tất cả' (150 biến thể đối 50 gốc).

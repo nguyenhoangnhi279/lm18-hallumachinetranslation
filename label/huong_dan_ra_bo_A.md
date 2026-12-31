@@ -3,7 +3,7 @@
 Thay cho hướng dẫn rà tay cũ. Nhóm chốt dùng LLM mạnh gán nhãn, vì không ai trong nhóm đọc được chữ Hán.
 
 ## Bộ A: bản dịch máy thật
-- Bản dịch: lần thử 3 của đồ án giữa kỳ (Qwen2.5-3B-Instruct dịch nháp, Qwen2.5-7B-Instruct hiệu đính). ID có đuôi `_impr3`.
+- Bản dịch: lần thử 3 của đồ án giữa kỳ (Qwen2.5-3B-Instruct dịch, Qwen2.5-7B-Instruct 4-bit chỉ viết lại 21/1.975 đoạn còn sót chữ Hán). ID có đuôi `_impr3`.
 - Mẫu: 80 đoạn nhánh `test_dich`, seed 42, danh sách ở `label/setA_sample.csv`.
   - S1 (18): bị cờ lặp, dài bất thường hoặc chạm trần token, lấy hết.
   - S2 (42): ngẫu nhiên trong các đoạn còn lại. **Báo riêng tầng này**, vì S1 và S3 được chọn có chủ ý.
@@ -29,7 +29,7 @@ Thay cho hướng dẫn rà tay cũ. Nhóm chốt dùng LLM mạnh gán nhãn, v
 - Danh sách: `label/ids_thienkim_B.txt`, `label/setB_variants.csv`.
 
 ## Phải ghi trong báo cáo
-- Nhãn bộ A do LLM gán, một thành viên quyết 7 ca ranh giới, không có chuyên gia Hán văn. Điểm trên bộ A là mức giống bộ nhãn này, không phải độ đúng tuyệt đối.
+- Nhãn bộ A do LLM gán, một thành viên quyết 7 ca (5 ca hai model lệch nhãn, 2 ca ranh giới), không có chuyên gia Hán văn. Điểm trên bộ A là mức giống bộ nhãn này, không phải độ đúng tuyệt đối.
 - κ ở đây đo giữa hai model, không phải giữa hai người.
 - Bản Việt gốc của bộ B là bản tham chiếu do LLM dịch. Bộ B là dữ liệu nhân tạo, không so số tuyệt đối với HalOmi hay bộ A.
-- Máy dò Qwen2.5-7B cùng model với bản dịch bộ A.
+- Máy dò Qwen2.5 (7B, 14B) cùng họ với model dịch bộ A (Qwen2.5-3B). Bản 7B còn viết lại 21/1.975 đoạn.
